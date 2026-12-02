@@ -1,0 +1,208 @@
+<header class="w-full font-sans relative">
+  <!-- Barra superior oscura -->
+  <div class="bg-[#2b3238] text-white flex items-center justify-between px-8 py-3 border-b-4 border-[#1fb5c4]">
+    <div class="flex items-center gap-4">
+      <!-- Logotipo Vectorial SVG Escenzza Muebles (Solo Isotipo) -->
+      <div class="w-14 h-14 flex-shrink-0 flex items-center justify-center">
+        <svg viewBox="0 0 120 120" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="56" fill="#1a2026" stroke="#1fb5c4" stroke-width="3.5" />
+          <g fill="#1fb5c4" transform="translate(-15, 7) scale(1.25)">
+            <rect x="38" y="20" width="13" height="33" />
+            <rect x="38" y="20" width="44" height="5" />
+            <rect x="38" y="34" width="41" height="4.5" />
+            <rect x="38" y="48.5" width="46" height="4.5" />
+            <circle cx="62" cy="29.5" r="2.2" />
+            <circle cx="62" cy="43.5" r="2.2" />
+            <polygon points="48,53 52,53 50,66 46,66" />
+            <polygon points="71,53 75,53 77,66 73,66" />
+            <polyline points="50,55 61.5,65 73,55" fill="none" stroke="#1fb5c4" stroke-width="3.8" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <h1 class="text-xl font-black tracking-wide leading-none">
+          ESCENZZA <span class="text-[#1fb5c4] font-medium">MUEBLES</span>
+        </h1>
+        <p class="text-xs text-gray-400 mt-1 font-light">
+          Administración de Almacén y Clientes
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de navegación + Usuario activo y Cerrar Sesión -->
+  <nav class="bg-white border-b border-gray-200 px-8 shadow-xs flex flex-wrap items-center justify-between gap-4">
+    <ul class="flex space-x-8 sm:space-x-10 text-sm font-semibold">
+      <li>
+        <a 
+          routerLink="/inicio" 
+          routerLinkActive="border-[#1fb5c4] text-[#1fb5c4]" 
+          class="flex items-center gap-2 py-3 border-b-3 border-transparent text-gray-600 hover:text-[#1fb5c4] transition-all"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+          </svg>
+          Inicio
+        </a>
+      </li>
+      <li>
+        <a 
+          routerLink="/pedidos" 
+          routerLinkActive="border-[#1fb5c4] text-[#1fb5c4]" 
+          class="flex items-center gap-2 py-3 border-b-3 border-transparent text-gray-600 hover:text-[#1fb5c4] transition-all"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+          </svg>
+          Cotizaciones
+        </a>
+      </li>
+      <li>
+        <a 
+          routerLink="/clientes" 
+          routerLinkActive="border-[#1fb5c4] text-[#1fb5c4]" 
+          class="flex items-center gap-2 py-3 border-b-3 border-transparent text-gray-600 hover:text-[#1fb5c4] transition-all"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+          </svg>
+          Clientes
+        </a>
+      </li>
+      <li>
+        <a 
+          routerLink="/catalogo" 
+          routerLinkActive="border-[#1fb5c4] text-[#1fb5c4]" 
+          class="flex items-center gap-2 py-3 border-b-3 border-transparent text-gray-600 hover:text-[#1fb5c4] transition-all"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" />
+            <path fill-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clip-rule="evenodd" />
+          </svg>
+          Catálogo
+        </a>
+      </li>
+    </ul>
+
+    <!-- Perfil del administrador que inició sesión + Cerrar Sesión -->
+    <div class="flex items-center gap-4 py-1.5">
+      <button
+        type="button"
+        (click)="abrirModalPerfil()"
+        title="Haz clic para editar tu perfil"
+        class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200 hover:border-[#1fb5c4] transition-all cursor-pointer group"
+      >
+        <span class="w-7 h-7 rounded-full bg-[#1fb5c4] text-white text-xs font-black flex items-center justify-center shadow-2xs">
+          {{ obtenerIniciales(usuarioActual?.nombre) }}
+        </span>
+        <div class="text-left leading-tight">
+          <p class="text-xs font-extrabold text-slate-700 group-hover:text-[#1fb5c4] transition-colors">
+            {{ usuarioActual?.nombre || 'Administrador' }}
+          </p>
+          <p class="text-[10px] font-semibold text-slate-400">
+            Editar perfil
+          </p>
+        </div>
+      </button>
+
+      <span class="h-6 w-px bg-slate-200"></span>
+
+      <button
+        type="button"
+        (click)="cerrarSesion()"
+        class="flex items-center gap-2 py-2 text-sm font-bold text-gray-500 hover:text-rose-600 transition-all cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+        </svg>
+        Cerrar Sesión
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- MODAL EDITAR PERFIL DEL ADMINISTRADOR -->
+<div *ngIf="mostrarModalPerfil" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+  <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl border border-slate-100 font-sans">
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <span class="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider rounded-full bg-cyan-50 text-[#1fb5c4] border border-cyan-200">
+          Administrador
+        </span>
+        <h3 class="text-xl font-extrabold text-slate-800 mt-1.5">Editar Mi Perfil</h3>
+      </div>
+      <button
+        type="button"
+        (click)="cerrarModalPerfil()"
+        class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-rose-500 hover:text-white text-slate-600 text-xs font-bold transition-all cursor-pointer"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <div *ngIf="errorPerfil" class="mb-4 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-600">
+      {{ errorPerfil }}
+    </div>
+
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-500 mb-1 ml-1">Nombre *</label>
+        <input
+          type="text"
+          [(ngModel)]="perfilForm.nombre"
+          placeholder="Tu nombre completo"
+          class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#1fb5c4] focus:ring-1 focus:ring-[#1fb5c4]"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-500 mb-1 ml-1">Correo Electrónico *</label>
+        <input
+          type="email"
+          [(ngModel)]="perfilForm.correo"
+          placeholder="correo@escenzza.com"
+          class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-[#1fb5c4] focus:ring-1 focus:ring-[#1fb5c4]"
+        />
+      </div>
+
+      <div class="border-t border-slate-100 pt-3">
+        <label class="block text-xs font-bold text-slate-500 mb-1 ml-1">Nueva Contraseña (Opcional)</label>
+        <input
+          type="password"
+          [(ngModel)]="perfilForm.password"
+          placeholder="Dejar en blanco para mantener la actual"
+          class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#1fb5c4] focus:ring-1 focus:ring-[#1fb5c4]"
+        />
+      </div>
+
+      <div *ngIf="perfilForm.password">
+        <label class="block text-xs font-bold text-slate-500 mb-1 ml-1">Confirmar Nueva Contraseña</label>
+        <input
+          type="password"
+          [(ngModel)]="perfilForm.confirmarPassword"
+          placeholder="Repite la nueva contraseña"
+          class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#1fb5c4] focus:ring-1 focus:ring-[#1fb5c4]"
+        />
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 mt-7">
+      <button
+        type="button"
+        (click)="cerrarModalPerfil()"
+        class="w-1/2 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer"
+      >
+        Cancelar
+      </button>
+      <button
+        type="button"
+        [disabled]="guardandoPerfil"
+        (click)="guardarPerfil()"
+        class="w-1/2 py-3 rounded-2xl bg-[#1fb5c4] hover:bg-[#189ca8] disabled:opacity-50 text-white font-bold text-sm transition-all shadow-md cursor-pointer"
+      >
+        {{ guardandoPerfil ? 'Guardando...' : 'Guardar Cambios' }}
+      </button>
+    </div>
+  </div>
+</div>

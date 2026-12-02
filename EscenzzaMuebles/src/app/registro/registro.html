@@ -1,0 +1,407 @@
+
+<div class="relative min-h-screen px-4 py-12 sm:px-6">
+
+  <!-- FOTOGRAFÍA DE FONDO -->
+  <div
+    class="absolute inset-0 bg-cover bg-center"
+    style="background-image: url('/imagenes/proyectos/recepcion-marmol-madera.jpeg');">
+  </div>
+
+  <!-- CAPA OSCURA -->
+  <div class="absolute inset-0 bg-[#061923]/70"></div>
+
+  <!-- TARJETA DE REGISTRO -->
+  <div
+    class="relative z-10 mx-auto w-full max-w-[600px]
+           rounded-3xl border border-white/30
+           bg-white/95 px-6 py-10 shadow-2xl
+           backdrop-blur-md sm:px-12 sm:py-12">
+
+    <!-- ENCABEZADO -->
+    <div class="text-center">
+
+      <p class="text-xs font-bold uppercase
+                tracking-[0.25em] text-[#087F9F]">
+        ESCENZZA MUEBLES
+      </p>
+
+      <h1
+        class="mt-5 font-heading text-3xl
+               font-extrabold text-[#09234A]
+               sm:text-4xl">
+        Crea tu cuenta
+      </h1>
+
+      <p class="mt-4 text-sm leading-7 text-gray-600">
+        Regístrate para comenzar a disfrutar
+        de nuestros muebles y servicios.
+      </p>
+
+    </div>
+
+    @if (registroExitoso) {
+
+      <!-- REGISTRO EXITOSO -->
+      <div class="mt-10 text-center">
+
+        <div
+          class="mx-auto flex h-16 w-16 items-center
+                 justify-center rounded-full
+                 bg-green-100 text-3xl text-green-700">
+          ✓
+        </div>
+
+        <h2
+          class="mt-5 font-heading text-2xl
+                 font-bold text-[#09234A]">
+          Cuenta registrada
+        </h2>
+
+        <p class="mt-4 leading-7 text-gray-600">
+          Tu registro fue aceptado.
+          Ahora puedes iniciar sesión.
+        </p>
+
+        <a
+          routerLink="/login"
+          class="mt-8 inline-flex w-full items-center
+                 justify-center rounded-full
+                 bg-[#087F9F] px-6 py-4
+                 font-bold text-white
+                 hover:bg-[#065E79]">
+          Ir a iniciar sesión
+        </a>
+
+      </div>
+
+    } @else {
+
+      <!-- FORMULARIO -->
+      <form
+        #formRegistro="ngForm"
+        (ngSubmit)="registrarCliente(formRegistro)"
+        novalidate
+        class="mt-9 space-y-5">
+
+        <!-- NOMBRES Y APELLIDOS -->
+        <div class="grid gap-5 sm:grid-cols-2">
+
+          <div>
+            <label
+              for="nombres"
+              class="mb-2 block text-sm font-semibold
+                     text-[#09234A]">
+              Nombre(s) *
+            </label>
+
+            <input
+              id="nombres"
+              name="nombres"
+              type="text"
+              [(ngModel)]="nombres"
+              #nombresControl="ngModel"
+              required
+              minlength="2"
+              maxlength="100"
+              autocomplete="given-name"
+              placeholder="Tu nombre"
+              class="w-full rounded-xl border-2
+                     border-gray-200 bg-white
+                     px-4 py-3 text-sm outline-none
+                     focus:border-[#087F9F]">
+
+            @if (
+              nombresControl.invalid &&
+              (nombresControl.touched || formularioEnviado)
+            ) {
+              <p class="mt-2 text-xs text-red-600">
+                Ingresa tu nombre.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label
+              for="apellidos"
+              class="mb-2 block text-sm font-semibold
+                     text-[#09234A]">
+              Apellidos *
+            </label>
+
+            <input
+              id="apellidos"
+              name="apellidos"
+              type="text"
+              [(ngModel)]="apellidos"
+              #apellidosControl="ngModel"
+              required
+              minlength="2"
+              maxlength="100"
+              autocomplete="family-name"
+              placeholder="Tus apellidos"
+              class="w-full rounded-xl border-2
+                     border-gray-200 bg-white
+                     px-4 py-3 text-sm outline-none
+                     focus:border-[#087F9F]">
+
+            @if (
+              apellidosControl.invalid &&
+              (apellidosControl.touched || formularioEnviado)
+            ) {
+              <p class="mt-2 text-xs text-red-600">
+                Ingresa tus apellidos.
+              </p>
+            }
+          </div>
+
+        </div>
+
+        <!-- CELULAR -->
+        <div>
+          <label
+            for="celular"
+            class="mb-2 block text-sm font-semibold
+                   text-[#09234A]">
+            Número de celular *
+          </label>
+
+          <input
+            id="celular"
+            name="celular"
+            type="tel"
+            [(ngModel)]="celular"
+            #celularControl="ngModel"
+            required
+            pattern="[0-9]{10}"
+            minlength="10"
+            maxlength="10"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            placeholder="10 dígitos"
+            class="w-full rounded-xl border-2
+                   border-gray-200 bg-white
+                   px-5 py-4 text-sm outline-none
+                   focus:border-[#087F9F]">
+
+          @if (
+            celularControl.invalid &&
+            (celularControl.touched || formularioEnviado)
+          ) {
+            <p class="mt-2 text-xs text-red-600">
+              Ingresa un celular válido de 10 dígitos.
+            </p>
+          }
+        </div>
+
+        <!-- CORREO -->
+        <div>
+          <label
+            for="correoRegistro"
+            class="mb-2 block text-sm font-semibold
+                   text-[#09234A]">
+            Correo electrónico *
+          </label>
+
+          <input
+            id="correoRegistro"
+            name="correo"
+            type="email"
+            [(ngModel)]="correo"
+            #correoControl="ngModel"
+            required
+            email
+            maxlength="254"
+            autocomplete="email"
+            placeholder="ejemplo@correo.com"
+            class="w-full rounded-xl border-2
+                   border-gray-200 bg-white
+                   px-5 py-4 text-sm outline-none
+                   focus:border-[#087F9F]">
+
+          @if (
+            correoControl.invalid &&
+            (correoControl.touched || formularioEnviado)
+          ) {
+            <p class="mt-2 text-xs text-red-600">
+              Ingresa un correo electrónico válido.
+            </p>
+          }
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div>
+          <label
+            for="contrasenaRegistro"
+            class="mb-2 block text-sm font-semibold
+                   text-[#09234A]">
+            Contraseña *
+          </label>
+
+          <div class="relative">
+
+            <input
+              id="contrasenaRegistro"
+              name="contrasena"
+              [type]="mostrarContrasena ? 'text' : 'password'"
+              [(ngModel)]="contrasena"
+              #contrasenaControl="ngModel"
+              required
+              minlength="8"
+              maxlength="128"
+              autocomplete="new-password"
+              placeholder="Mínimo 8 caracteres"
+              class="w-full rounded-xl border-2
+                     border-gray-200 bg-white
+                     px-5 py-4 pr-24 text-sm
+                     outline-none focus:border-[#087F9F]">
+
+            <button
+              type="button"
+              (click)="cambiarVisibilidad()"
+              class="absolute right-4 top-1/2
+                     -translate-y-1/2 text-xs
+                     font-bold text-[#087F9F]">
+
+              {{ mostrarContrasena ? 'Ocultar' : 'Mostrar' }}
+
+            </button>
+
+          </div>
+
+          @if (
+            contrasenaControl.invalid &&
+            (contrasenaControl.touched || formularioEnviado)
+          ) {
+            <p class="mt-2 text-xs text-red-600">
+              La contraseña debe tener al menos 8 caracteres.
+            </p>
+          }
+        </div>
+
+        <!-- CONFIRMAR CONTRASEÑA -->
+        <div>
+          <label
+            for="confirmarContrasena"
+            class="mb-2 block text-sm font-semibold
+                   text-[#09234A]">
+            Confirmar contraseña *
+          </label>
+
+          <div class="relative">
+
+            <input
+              id="confirmarContrasena"
+              name="confirmarContrasena"
+              [type]="mostrarConfirmacion ? 'text' : 'password'"
+              [(ngModel)]="confirmarContrasena"
+              #confirmarControl="ngModel"
+              required
+              autocomplete="new-password"
+              placeholder="Repite tu contraseña"
+              class="w-full rounded-xl border-2
+                     border-gray-200 bg-white
+                     px-5 py-4 pr-24 text-sm
+                     outline-none focus:border-[#087F9F]">
+
+            <button
+              type="button"
+              (click)="cambiarVisibilidadConfirmacion()"
+              class="absolute right-4 top-1/2
+                     -translate-y-1/2 text-xs
+                     font-bold text-[#087F9F]">
+
+              {{ mostrarConfirmacion ? 'Ocultar' : 'Mostrar' }}
+
+            </button>
+
+          </div>
+
+          @if (
+            confirmarContrasena &&
+            !contrasenasCoinciden
+          ) {
+            <p class="mt-2 text-xs text-red-600">
+              Las contraseñas no coinciden.
+            </p>
+          }
+
+          @if (
+            confirmarControl.invalid &&
+            (confirmarControl.touched || formularioEnviado)
+          ) {
+            <p class="mt-2 text-xs text-red-600">
+              Confirma tu contraseña.
+            </p>
+          }
+
+        </div>
+
+        <!-- ERROR DEL SERVIDOR -->
+        @if (mensajeError) {
+
+          <div
+            role="alert"
+            class="rounded-xl border border-red-200
+                   bg-red-50 px-4 py-3
+                   text-sm text-red-700">
+            {{ mensajeError }}
+          </div>
+
+        }
+
+        <!-- REGISTRARSE -->
+        <button
+          type="submit"
+          [disabled]="formRegistro.invalid ||
+                      !contrasenasCoinciden ||
+                      enviando"
+          class="w-full rounded-full bg-[#087F9F]
+                 px-6 py-4 text-base
+                 font-bold text-white transition
+                 hover:bg-[#065E79]
+                 disabled:cursor-not-allowed
+                 disabled:bg-gray-300
+                 disabled:text-gray-500">
+
+          {{ enviando ? 'Registrando...' : 'Crear mi cuenta' }}
+
+        </button>
+
+      </form>
+
+      <!-- ENLACE A LOGIN -->
+      <p class="mt-8 text-center text-sm text-gray-700">
+        ¿Ya tienes una cuenta?
+
+        <a
+          routerLink="/login"
+          class="font-bold text-[#087F9F]
+                 hover:underline">
+          Inicia sesión
+        </a>
+      </p>
+
+      <div class="my-7 flex items-center gap-4">
+        <div class="h-px flex-1 bg-gray-200"></div>
+        <span class="text-xs text-gray-400">O</span>
+        <div class="h-px flex-1 bg-gray-200"></div>
+      </div>
+
+      <a
+        routerLink="/catalogo"
+        class="flex w-full items-center
+               justify-center rounded-full
+               border-2 border-gray-200 bg-white
+               px-6 py-4 text-sm font-bold
+               text-[#09234A] transition
+               hover:border-[#087F9F]">
+
+        Continuar sin registrarme
+
+      </a>
+
+    }
+
+  </div>
+
+</div>

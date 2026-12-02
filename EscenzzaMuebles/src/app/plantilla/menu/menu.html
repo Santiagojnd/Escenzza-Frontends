@@ -1,0 +1,229 @@
+<!-- MENÚ DE NAVEGACIÓN -->
+<nav
+  class="sticky top-0 z-50
+         border-b-2 border-[#087F9F]
+         bg-[#1a2026] text-gray-200
+         shadow-md">
+
+  <!-- MENÚ PARA COMPUTADORAS -->
+  <div
+    class="mx-auto hidden max-w-[1600px]
+           items-center justify-center
+           gap-10 px-8 lg:flex">
+
+    <!-- INICIO -->
+    <a
+      routerLink="/"
+      (click)="cerrarMenu()"
+      class="py-3.5 text-sm font-semibold
+             transition hover:text-[#76D8EA]">
+      Inicio
+    </a>
+
+    <!-- CATÁLOGO -->
+    <a
+      routerLink="/catalogo"
+      (click)="cerrarMenu()"
+      class="py-3.5 text-sm font-semibold
+             transition hover:text-[#76D8EA]">
+      Catálogo
+    </a>
+
+    <!-- PROYECTOS -->
+    <a
+      routerLink="/proyectos"
+      (click)="cerrarMenu()"
+      class="py-3.5 text-sm font-semibold
+             transition hover:text-[#76D8EA]">
+      Proyectos
+    </a>
+
+    <!-- SERVICIOS -->
+    <a
+      routerLink="/servicios"
+      (click)="cerrarMenu()"
+      class="py-3.5 text-sm font-semibold
+             transition hover:text-[#76D8EA]">
+      Servicios
+    </a>
+
+    <!-- COTIZACIONES -->
+    <a
+      routerLink="/cotizaciones"
+      (click)="cerrarMenu()"
+      class="py-3.5 text-sm font-semibold
+             transition hover:text-[#76D8EA]">
+      Cotizaciones
+    </a>
+
+    <!-- NOSOTROS -->
+    <a
+      routerLink="/"
+      fragment="nosotros"
+      (click)="cerrarMenu()"
+      class="py-3.5 text-sm font-semibold
+             transition hover:text-[#76D8EA]">
+      Nosotros
+    </a>
+
+    <!-- CONTACTO -->
+    <a
+      routerLink="/contacto"
+      (click)="cerrarMenu()"
+      class="py-3.5 text-sm font-semibold
+             transition hover:text-[#76D8EA]">
+      Contacto
+    </a>
+
+  </div>
+
+  <!-- MENÚ MÓVIL -->
+  <div class="lg:hidden">
+
+    <div
+      class="flex items-center justify-between
+             px-5 py-3.5">
+
+      <span
+        class="text-sm font-bold
+               tracking-widest text-[#76D8EA]">
+        EXPLORAR ESCENZZA
+      </span>
+
+      <button
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuAbierto"
+        aria-controls="menu-movil"
+        aria-label="Abrir o cerrar menú"
+        class="text-2xl text-white">
+
+        {{ menuAbierto ? '×' : '☰' }}
+
+      </button>
+
+    </div>
+
+    <!-- NAVEGACIÓN MÓVIL -->
+    @if (menuAbierto) {
+
+      <div
+        id="menu-movil"
+        class="border-t border-white/10
+               bg-[#1a2026] px-5 py-4 text-gray-200">
+
+        <div class="flex flex-col gap-1">
+
+          <a
+            routerLink="/"
+            (click)="cerrarMenu()"
+            class="rounded-lg px-3 py-3
+                   font-medium transition
+                   hover:bg-white/10 hover:text-[#76D8EA]">
+            Inicio
+          </a>
+
+          <a
+            routerLink="/catalogo"
+            (click)="cerrarMenu()"
+            class="rounded-lg px-3 py-3
+                   font-medium transition
+                   hover:bg-white/10 hover:text-[#76D8EA]">
+            Catálogo
+          </a>
+
+          <!-- DEPARTAMENTOS -->
+          <p
+            class="mt-4 px-3
+                   text-xs font-bold
+                   uppercase tracking-widest
+                   text-[#76D8EA]">
+
+            Departamentos
+
+          </p>
+
+          @for (categoria of categorias; track categoria) {
+
+            <button
+              type="button"
+              (click)="irACategoria(categoria)"
+              class="rounded-lg
+                     px-3 py-3 text-left
+                     text-sm text-gray-300 transition
+                     hover:bg-white/10 hover:text-[#76D8EA]">
+
+              {{ categoria === 'Todos'
+                  ? 'Todos los muebles'
+                  : categoria }}
+
+            </button>
+
+          }
+
+          <div class="my-3 border-t border-white/10"></div>
+
+          <a
+            routerLink="/proyectos"
+            (click)="cerrarMenu()"
+            class="rounded-lg px-3 py-3
+                   font-medium transition
+                   hover:bg-white/10 hover:text-[#76D8EA]">
+            Proyectos
+          </a>
+
+          <a
+            routerLink="/servicios"
+            (click)="cerrarMenu()"
+            class="rounded-lg px-3 py-3
+                   font-medium transition
+                   hover:bg-white/10 hover:text-[#76D8EA]">
+            Servicios
+          </a>
+
+          <a
+            routerLink="/cotizaciones"
+            (click)="cerrarMenu()"
+            class="rounded-lg px-3 py-3
+                   font-medium transition
+                   hover:bg-white/10 hover:text-[#76D8EA]">
+            Cotizaciones
+          </a>
+
+          <a
+            routerLink="/carrito"
+            (click)="cerrarMenu()"
+            class="rounded-lg px-3 py-3
+                   font-medium transition
+                   hover:bg-white/10 hover:text-[#76D8EA]">
+            Mi carrito
+          </a>
+
+          <a
+            routerLink="/"
+            fragment="nosotros"
+            (click)="cerrarMenu()"
+            class="rounded-lg px-3 py-3
+                   font-medium transition
+                   hover:bg-white/10 hover:text-[#76D8EA]">
+            Nosotros
+          </a>
+
+          <a
+            routerLink="/contacto"
+            (click)="cerrarMenu()"
+            class="rounded-lg px-3 py-3
+                   font-medium transition
+                   hover:bg-white/10 hover:text-[#76D8EA]">
+            Contacto
+          </a>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</nav>

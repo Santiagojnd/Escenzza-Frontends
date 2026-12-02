@@ -1,0 +1,679 @@
+<div class="space-y-6 font-sans">
+  
+  <!-- ========================================================= -->
+  <!-- VISTA 1: LISTA GENERAL DE CATÁLOGOS                       -->
+  <!-- ========================================================= -->
+  <ng-container *ngIf="!catalogoAbierto">
+
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-sm font-black text-slate-800 uppercase tracking-wide">CATÁLOGOS DE MUEBLES</h2>
+          <p class="text-[11px] font-bold text-slate-400 tracking-wider mt-0.5">HAZ CLIC EN UN CATÁLOGO PARA VERLO COMPLETO O AGREGA PRODUCTOS</p>
+        </div>
+        
+        <button 
+          (click)="abrirModalNuevo()" 
+          class="bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span class="text-base font-bold">+</span> NUEVO CATÁLOGO
+        </button>
+      </div>
+
+      <!-- Buscador de catálogos -->
+      <div class="relative pt-2 border-t border-slate-100">
+        <span class="absolute inset-y-0 left-0 top-2 flex items-center pl-3.5 pointer-events-none text-slate-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </span>
+        <input
+          type="text"
+          [(ngModel)]="terminoBusquedaCatalogo"
+          placeholder="Buscar catálogo por nombre, descripción o estado..."
+          class="w-full py-2.5 pl-10 pr-9 bg-slate-50 text-slate-700 text-xs rounded-xl border border-slate-200 focus:outline-none focus:bg-white focus:border-[#00a8cc] focus:ring-1 focus:ring-[#00a8cc] placeholder-slate-400 transition-all"
+        />
+        <button
+          *ngIf="terminoBusquedaCatalogo"
+          type="button"
+          (click)="terminoBusquedaCatalogo = ''"
+          class="absolute inset-y-0 right-0 top-2 flex items-center pr-3 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="categoriasFiltradas.length === 0" class="bg-white rounded-2xl p-12 text-center border border-slate-200/70 shadow-sm">
+      <p class="text-sm font-bold text-slate-600">
+        {{ terminoBusquedaCatalogo ? 'No se encontraron catálogos con "' + terminoBusquedaCatalogo + '"' : 'Aún no has creado ningún catálogo' }}
+      </p>
+      <p *ngIf="!terminoBusquedaCatalogo" class="text-xs text-slate-400 mt-1">Haz clic en "+ NUEVO CATÁLOGO" para comenzar.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+      
+      <div *ngFor="let categoria of categoriasFiltradas" 
+           (click)="abrirCatalogoCompleto(categoria)"
+           class="bg-white rounded-2xl p-4 shadow-sm border flex flex-col justify-between relative group hover:shadow-lg hover:border-[#00a8cc]/60 transition-all duration-300 cursor-pointer" 
+           [ngClass]="{
+             'border-emerald-200/50': categoria.estado === 'activo',
+             'border-slate-200/70 opacity-85': categoria.estado === 'inactivo',
+             'border-rose-200/70': categoria.estado === 'agotado'
+           }">
+        
+        <div>
+          <!-- PORTADA -->
+          <div class="w-full h-44 rounded-xl bg-slate-100 mb-4 overflow-hidden border border-slate-100 relative" [ngClass]="{'grayscale': categoria.estado === 'inactivo'}">
+            <img *ngIf="categoria.imagen" [src]="categoria.imagen" [alt]="categoria.nombre" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div *ngIf="!categoria.imagen" class="w-full h-full flex flex-col items-center justify-center text-slate-400">
+              <span class="text-[10px] font-bold tracking-wider uppercase">SIN IMAGEN</span>
+            </div>
+            
+            <div class="absolute top-2 right-2 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm p-1.5 rounded-xl shadow-sm">
+              <button (click)="abrirModalEditar(categoria, $event)" class="hover:bg-[#00a8cc] hover:text-white text-slate-700 px-2.5 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer">
+                Editar
+              </button>
+              <button (click)="eliminarCategoria(categoria, $event)" class="hover:bg-rose-500 hover:text-white text-slate-700 px-2.5 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer">
+                Eliminar
+              </button>
+            </div>
+          </div>
+
+          <!-- ESTADO Y CANTIDAD -->
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-full border shadow-sm" 
+                  [ngClass]="{
+                    'text-emerald-700 bg-emerald-100 border-emerald-300': categoria.estado === 'activo',
+                    'text-slate-500 bg-slate-200 border-slate-300': categoria.estado === 'inactivo',
+                    'text-rose-700 bg-rose-100 border-rose-300': categoria.estado === 'agotado'
+                  }">
+              {{ categoria.estado === 'activo' ? 'ACTIVO' : (categoria.estado === 'inactivo' ? 'INACTIVO' : 'AGOTADO') }}
+            </span>
+
+            <span class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-slate-100 text-slate-600 group-hover:bg-cyan-50 group-hover:text-[#00a8cc] transition-colors">
+              {{ obtenerProductosDeCatalogo(categoria.id).length }} productos
+            </span>
+          </div>
+
+          <h3 class="text-lg font-extrabold text-slate-800 tracking-wide mt-2 leading-tight mb-1 group-hover:text-[#00a8cc] transition-colors">
+            {{ categoria.nombre }}
+          </h3>
+          <p class="text-xs text-slate-500 line-clamp-2 mb-4">{{ categoria.descripcion }}</p>
+        </div>
+
+        <!-- BOTÓN AGREGAR PRODUCTO AL CATÁLOGO -->
+        <div class="pt-3 border-t border-slate-100">
+          <button 
+            (click)="abrirModalNuevoProducto(categoria, $event)" 
+            class="w-full py-2.5 px-4 rounded-xl bg-cyan-50 hover:bg-[#00a8cc] text-[#00a8cc] hover:text-white border border-cyan-200 hover:border-[#00a8cc] font-extrabold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <span class="text-sm font-black">+</span> Agregar producto al catálogo
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </ng-container>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 2: CATÁLOGO COMPLETO (AL HACER CLIC EN UN CATÁLOGO) -->
+  <!-- ========================================================= -->
+  <ng-container *ngIf="catalogoAbierto">
+
+    <!-- ENCABEZADO DEL CATÁLOGO COMPLETO -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/70 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-3 flex-wrap">
+            <button 
+              (click)="cerrarCatalogoCompleto()" 
+              class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all cursor-pointer">
+              Volver
+            </button>
+
+            <span class="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-full bg-cyan-50 text-[#00a8cc] border border-cyan-200">
+              CATÁLOGO COMPLETO
+            </span>
+
+            <span class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-slate-100 text-slate-600">
+              {{ obtenerProductosDeCatalogo(catalogoAbierto.id).length }} productos en total
+            </span>
+          </div>
+
+          <h2 class="text-xl font-black text-slate-800 tracking-wide pt-1">
+            {{ catalogoAbierto.nombre }}
+          </h2>
+          <p *ngIf="catalogoAbierto.descripcion" class="text-xs text-slate-500 max-w-2xl">
+            {{ catalogoAbierto.descripcion }}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button 
+            (click)="abrirModalEditar(catalogoAbierto)" 
+            class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all cursor-pointer">
+            Editar Catálogo
+          </button>
+
+          <button 
+            (click)="abrirModalNuevoProducto(catalogoAbierto)" 
+            class="bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span class="text-base font-bold">+</span> Agregar producto al catálogo
+          </button>
+        </div>
+      </div>
+
+      <!-- Buscador de productos dentro del catálogo -->
+      <div class="relative pt-2 border-t border-slate-100">
+        <span class="absolute inset-y-0 left-0 top-2 flex items-center pl-3.5 pointer-events-none text-slate-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </span>
+        <input
+          type="text"
+          [(ngModel)]="terminoBusquedaProducto"
+          placeholder="Buscar producto por nombre, SKU, materiales, acabados o medidas..."
+          class="w-full py-2.5 pl-10 pr-9 bg-slate-50 text-slate-700 text-xs rounded-xl border border-slate-200 focus:outline-none focus:bg-white focus:border-[#00a8cc] focus:ring-1 focus:ring-[#00a8cc] placeholder-slate-400 transition-all"
+        />
+        <button
+          *ngIf="terminoBusquedaProducto"
+          type="button"
+          (click)="terminoBusquedaProducto = ''"
+          class="absolute inset-y-0 right-0 top-2 flex items-center pr-3 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
+        >
+          Limpiar
+        </button>
+      </div>
+    </div>
+
+    <!-- MENSAJE SI EL CATÁLOGO AÚN NO TIENE PRODUCTOS -->
+    <div *ngIf="obtenerProductosFiltrados(catalogoAbierto.id).length === 0" class="bg-white rounded-2xl p-12 text-center border border-slate-200/70 shadow-sm">
+      <p class="text-sm font-bold text-slate-700">
+        {{ terminoBusquedaProducto ? 'No se encontraron productos con "' + terminoBusquedaProducto + '"' : 'Este catálogo aún no tiene productos registrados' }}
+      </p>
+      <p *ngIf="!terminoBusquedaProducto" class="text-xs text-slate-400 mt-1 mb-5">Haz clic en el botón de abajo para agregar el primer mueble a "{{ catalogoAbierto.nombre }}".</p>
+      <button 
+        *ngIf="!terminoBusquedaProducto"
+        (click)="abrirModalNuevoProducto(catalogoAbierto)" 
+        class="bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-sm inline-flex items-center gap-2 cursor-pointer">
+        <span class="text-base font-bold">+</span> Agregar producto al catálogo
+      </button>
+    </div>
+
+    <!-- GRID DE TODOS LOS PRODUCTOS DEL CATÁLOGO COMPLETO -->
+    <div *ngIf="obtenerProductosFiltrados(catalogoAbierto.id).length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <div *ngFor="let prod of obtenerProductosFiltrados(catalogoAbierto.id)" 
+           class="bg-white rounded-2xl p-4 shadow-sm border flex flex-col justify-between relative group hover:shadow-md transition-all duration-300"
+           [ngClass]="prod.activo ? 'border-slate-200/70' : 'border-slate-200/70 opacity-75'">
+        
+        <div>
+          <!-- GALERÍA DE FOTOGRAFÍAS Y PLANO DEL PRODUCTO -->
+          <ng-container *ngIf="obtenerGaleriaTarjeta(prod) as galeria">
+            <div class="w-full h-52 rounded-xl bg-slate-100 mb-2 overflow-hidden border border-slate-100 relative" [ngClass]="{'grayscale': !prod.activo}">
+              <img 
+                *ngIf="galeria.length > 0" 
+                [src]="galeria[obtenerIndiceActivo(prod)].url" 
+                [alt]="prod.nombre" 
+                class="w-full h-full object-cover transition-all duration-200"
+              />
+              <div *ngIf="galeria.length === 0" class="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                <span class="text-[10px] font-bold tracking-wider uppercase">SIN FOTOGRAFÍA</span>
+              </div>
+
+              <!-- Etiqueta de qué imagen se está viendo -->
+              <span *ngIf="galeria.length > 0" class="absolute bottom-2 left-2 bg-black/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                {{ galeria[obtenerIndiceActivo(prod)].etiqueta }} ({{ obtenerIndiceActivo(prod) + 1 }}/{{ galeria.length }})
+              </span>
+
+              <!-- Botones Anterior / Siguiente para alternar entre las imágenes -->
+              <div *ngIf="galeria.length > 1" class="absolute inset-x-2 top-1/2 -translate-y-1/2 flex items-center justify-between pointer-events-none">
+                <button
+                  type="button"
+                  (click)="cambiarMediaProducto(prod, -1, $event)"
+                  class="pointer-events-auto bg-white/90 hover:bg-[#00a8cc] hover:text-white text-slate-800 px-2.5 py-1 rounded-lg text-xs font-black shadow-md transition-all cursor-pointer"
+                  title="Imagen anterior"
+                >
+                  &lt;
+                </button>
+                <button
+                  type="button"
+                  (click)="cambiarMediaProducto(prod, 1, $event)"
+                  class="pointer-events-auto bg-white/90 hover:bg-[#00a8cc] hover:text-white text-slate-800 px-2.5 py-1 rounded-lg text-xs font-black shadow-md transition-all cursor-pointer"
+                  title="Siguiente imagen"
+                >
+                  &gt;
+                </button>
+              </div>
+
+              <!-- Botones Editar / Eliminar -->
+              <div class="absolute top-2 right-2 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm p-1.5 rounded-xl shadow-sm">
+                <button (click)="abrirModalEditarProducto(prod, catalogoAbierto.nombre, $event)" class="hover:bg-[#00a8cc] hover:text-white text-slate-700 px-2.5 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer">
+                  Editar
+                </button>
+                <button (click)="eliminarProducto(prod, $event)" class="hover:bg-rose-500 hover:text-white text-slate-700 px-2.5 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer">
+                  Eliminar
+                </button>
+              </div>
+            </div>
+
+            <!-- Miniaturas seleccionables debajo de la foto principal -->
+            <div *ngIf="galeria.length > 1" class="flex items-center gap-2 mb-3 overflow-x-auto pb-1">
+              <button
+                *ngFor="let item of galeria; let i = index"
+                type="button"
+                (click)="seleccionarMediaProducto(prod, i, $event)"
+                class="relative h-12 w-16 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer"
+                [ngClass]="obtenerIndiceActivo(prod) === i ? 'border-[#00a8cc] shadow-xs' : 'border-slate-200 opacity-70 hover:opacity-100'"
+                [title]="item.etiqueta"
+              >
+                <img [src]="item.url" [alt]="item.etiqueta" class="w-full h-full object-cover" />
+              </button>
+            </div>
+          </ng-container>
+
+          <!-- ESTADO Y SKU -->
+          <div class="flex items-center justify-between gap-2 mb-2 mt-2">
+            <span class="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider rounded-full border"
+                  [ngClass]="prod.activo ? 'text-emerald-700 bg-emerald-100 border-emerald-300' : 'text-slate-500 bg-slate-200 border-slate-300'">
+              {{ prod.activo ? 'VISIBLE AL PÚBLICO' : 'OCULTO (INACTIVO)' }}
+            </span>
+
+            <span *ngIf="prod.sku" class="text-[11px] font-bold text-slate-400">
+              SKU: {{ prod.sku }}
+            </span>
+          </div>
+
+          <h3 class="text-base font-extrabold text-slate-800 leading-tight mt-2">{{ prod.nombre }}</h3>
+          <p *ngIf="prod.descripcion" class="text-xs text-slate-500 line-clamp-2 mt-1.5">{{ prod.descripcion }}</p>
+
+          <!-- DETALLES TÉCNICOS -->
+          <div class="mt-3 pt-3 border-t border-slate-100 space-y-1 text-xs text-slate-600">
+            <p *ngIf="prod.medidas"><strong>Medidas:</strong> {{ prod.medidas }}</p>
+            <p *ngIf="prod.materiales"><strong>Materiales:</strong> {{ prod.materiales }}</p>
+            <p *ngIf="prod.acabados"><strong>Acabados:</strong> {{ prod.acabados }}</p>
+            <p *ngIf="prod.herrajes"><strong>Herrajes:</strong> {{ prod.herrajes }}</p>
+            <p *ngIf="prod.plano_url" class="pt-1">
+              <a [href]="resolverUrlProducto(prod.plano_url)" target="_blank" class="text-[#00a8cc] font-bold hover:underline">
+                Abrir plano técnico completo
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- PRECIO Y EXISTENCIAS -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold text-slate-400 uppercase block">Precio Estimado</span>
+            <span class="text-base font-black text-slate-800">
+              {{ prod.precio_estimado !== null ? ('$' + (prod.precio_estimado | number)) : 'A cotizar' }}
+            </span>
+          </div>
+
+          <span class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-600">
+            Existencias: {{ prod.existencias }}
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL 1: CREAR / EDITAR CATÁLOGO                          -->
+<!-- ========================================================= -->
+<div *ngIf="mostrarModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-slate-100 font-sans overflow-hidden max-h-[90vh] flex flex-col">
+    
+    <div class="px-6 py-5 bg-[#2b3238] text-white border-b-4 border-[#1fb5c4] flex items-center justify-between">
+      <div>
+        <span class="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-[#1fb5c4]/20 text-[#1fb5c4] border border-[#1fb5c4]/40">
+          Línea de Muebles
+        </span>
+        <h3 class="text-lg font-extrabold tracking-wide mt-1">
+          {{ modoEdicion ? 'Editar Catálogo' : 'Nuevo Catálogo' }}
+        </h3>
+      </div>
+
+      <button
+        type="button"
+        (click)="cerrarModal()"
+        class="px-3 py-1 rounded-lg bg-white/10 hover:bg-rose-500 text-white text-xs font-bold transition-all cursor-pointer"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <div class="p-6 overflow-y-auto space-y-4">
+      <div *ngIf="nuevaCategoria.imagen" class="w-full h-36 rounded-2xl overflow-hidden border border-slate-200">
+        <img [src]="nuevaCategoria.imagen" class="w-full h-full object-cover" alt="Vista previa">
+      </div>
+
+      <div class="w-full">
+        <label class="block text-[11px] font-bold text-slate-500 mb-1">Imagen de Portada</label>
+        <input type="file" (change)="onFileSelected($event)" accept="image/*" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-white focus:outline-none focus:border-[#00a8cc] file:mr-4 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cyan-50 file:text-[#00a8cc] hover:file:bg-cyan-100 cursor-pointer" />
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold text-slate-500 mb-1">Nombre del Catálogo *</label>
+        <input type="text" [(ngModel)]="nuevaCategoria.nombre" placeholder="Ej. Comedores, Salas, Recámaras..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" />
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold text-slate-500 mb-1">Descripción</label>
+        <textarea [(ngModel)]="nuevaCategoria.descripcion" placeholder="Breve descripción de los muebles de este catálogo..." rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#00a8cc] resize-none"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold text-slate-500 mb-2">Estado del Catálogo</label>
+        <div class="flex gap-2">
+          <button type="button" (click)="nuevaCategoria.estado = 'activo'" [class]="nuevaCategoria.estado === 'activo' ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'" class="flex-1 py-2.5 text-xs font-bold rounded-xl border transition-all cursor-pointer">
+            Activo
+          </button>
+          <button type="button" (click)="nuevaCategoria.estado = 'inactivo'" [class]="nuevaCategoria.estado === 'inactivo' ? 'bg-slate-600 text-white border-slate-700 shadow-sm' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'" class="flex-1 py-2.5 text-xs font-bold rounded-xl border transition-all cursor-pointer">
+            Inactivo
+          </button>
+          <button type="button" (click)="nuevaCategoria.estado = 'agotado'" [class]="nuevaCategoria.estado === 'agotado' ? 'bg-rose-600 text-white border-rose-700 shadow-sm' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'" class="flex-1 py-2.5 text-xs font-bold rounded-xl border transition-all cursor-pointer">
+            Agotado
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+      <button type="button" (click)="cerrarModal()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all cursor-pointer">Cancelar</button>
+      <button type="button" (click)="guardarCategoria()" class="px-6 py-2.5 rounded-xl bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs transition-all shadow-md cursor-pointer">
+        {{ modoEdicion ? 'Actualizar' : 'Guardar Catálogo' }}
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL 2: AGREGAR / EDITAR PRODUCTO PROFESIONAL            -->
+<!-- ========================================================= -->
+<div *ngIf="mostrarModalProducto" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+  <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl border border-slate-100 font-sans max-h-[90vh] flex flex-col overflow-hidden">
+    
+    <!-- Cabecera oscura profesional -->
+    <div class="px-6 py-5 bg-[#2b3238] text-white border-b-4 border-[#1fb5c4] flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-[#1fb5c4]/20 text-[#1fb5c4] border border-[#1fb5c4]/40">
+            Catálogo: {{ catalogoSeleccionadoNombre }}
+          </span>
+          <span *ngIf="modoEdicionProducto && nuevoProducto.sku" class="text-xs font-bold text-slate-300">
+            SKU: {{ nuevoProducto.sku }}
+          </span>
+        </div>
+        <h3 class="text-lg font-extrabold tracking-wide mt-1">
+          {{ modoEdicionProducto ? 'Editar Mueble del Catálogo' : 'Agregar Mueble al Catálogo' }}
+        </h3>
+      </div>
+
+      <button
+        type="button"
+        (click)="cerrarModalProducto()"
+        class="px-3 py-1 rounded-lg bg-white/10 hover:bg-rose-500 text-white text-xs font-bold transition-all cursor-pointer"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <!-- Cuerpo con Scroll -->
+    <div class="p-6 overflow-y-auto space-y-5">
+
+      <!-- BLOQUE 1: GALERÍA Y PLANO TÉCNICO -->
+      <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 space-y-4">
+        <h4 class="text-xs font-black text-slate-700 uppercase tracking-wider">
+          Multimedia y Plano de Taller
+        </h4>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- COLUMNA IZQUIERDA: FOTOGRAFÍAS DEL MUEBLE -->
+          <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <label class="block text-[11px] font-bold text-slate-700">Fotografías del Mueble (máx. 6)</label>
+
+            <!-- Fotos ya guardadas -->
+            <div *ngIf="imagenesExistentes.length > 0" class="grid grid-cols-3 gap-2">
+              <div *ngFor="let img of imagenesExistentes" class="relative h-20 rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+                <img [src]="resolverUrlProducto(img.url)" class="w-full h-full object-cover" alt="Foto producto">
+                <button 
+                  type="button"
+                  (click)="eliminarImagenGuardada(img)" 
+                  class="absolute top-1 right-1 bg-rose-600 text-white px-1.5 py-0.5 rounded text-[9px] font-bold cursor-pointer shadow-xs"
+                  title="Eliminar foto">
+                  Quitar
+                </button>
+              </div>
+            </div>
+
+            <!-- Vistas previas nuevas -->
+            <div *ngIf="vistasPreviasProducto.length > 0" class="grid grid-cols-3 gap-2">
+              <div *ngFor="let preview of vistasPreviasProducto" class="h-20 rounded-lg overflow-hidden border-2 border-[#1fb5c4]">
+                <img [src]="preview" class="w-full h-full object-cover" alt="Vista previa">
+              </div>
+            </div>
+
+            <input 
+              type="file" 
+              multiple 
+              accept="image/*" 
+              (change)="onImagenesProductoSelected($event)" 
+              class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-[#00a8cc] file:mr-2.5 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-cyan-50 file:text-[#00a8cc] hover:file:bg-cyan-100 cursor-pointer" 
+            />
+          </div>
+
+          <!-- COLUMNA DERECHA: PLANO TÉCNICO CON VISTA PREVIA -->
+          <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-[11px] font-bold text-slate-700">Plano Técnico (Imagen o PDF)</label>
+              <a *ngIf="planoActualUrl" [href]="planoActualUrl" target="_blank" class="text-[11px] font-bold text-[#00a8cc] underline">
+                Abrir actual
+              </a>
+            </div>
+
+            <!-- Vista previa del plano seleccionado o guardado -->
+            <div *ngIf="vistaPreviaPlano || planoActualUrl || planoEsPdf" class="h-24 rounded-lg overflow-hidden border border-slate-200 bg-slate-50 flex items-center justify-center relative">
+              <img 
+                *ngIf="vistaPreviaPlano" 
+                [src]="vistaPreviaPlano" 
+                alt="Vista previa del plano" 
+                class="w-full h-full object-contain bg-white"
+              />
+              <img 
+                *ngIf="!vistaPreviaPlano && planoActualUrl && !planoEsPdf" 
+                [src]="planoActualUrl" 
+                alt="Plano técnico actual" 
+                class="w-full h-full object-contain bg-white"
+              />
+              <div *ngIf="planoEsPdf" class="text-center p-2">
+                <span class="text-xs font-black text-slate-700 block">Documento PDF de Plano</span>
+                <span class="text-[10px] text-slate-400">Listo para taller</span>
+              </div>
+            </div>
+
+            <input 
+              type="file" 
+              accept="image/*,.pdf" 
+              (change)="onPlanoProductoSelected($event)" 
+              class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-[#00a8cc] file:mr-2.5 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-slate-200 file:text-slate-700 hover:file:bg-slate-300 cursor-pointer" 
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 2: IDENTIFICACIÓN, PRECIO E INVENTARIO -->
+      <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+        <h4 class="text-xs font-black text-slate-700 uppercase tracking-wider">
+          Información Comercial e Inventario
+        </h4>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Mueble *</label>
+          <input 
+            type="text" 
+            [(ngModel)]="nuevoProducto.nombre" 
+            placeholder="Ej. Comedor de Parota 6 Sillas" 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Precio Estimado (MXN)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-2.5 text-xs font-bold text-slate-400">$</span>
+              <input 
+                type="number" 
+                min="0"
+                [(ngModel)]="nuevoProducto.precio_estimado" 
+                placeholder="15000" 
+                class="w-full pl-7 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Existencias en Almacén</label>
+            <input 
+              type="number" 
+              min="0"
+              [(ngModel)]="nuevoProducto.existencias" 
+              placeholder="0" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+            />
+          </div>
+
+          <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer hover:border-[#00a8cc] transition-colors">
+            <input type="checkbox" [(ngModel)]="nuevoProducto.activo" class="w-4 h-4 accent-[#00a8cc] rounded border-slate-300">
+            <span>Visible al público</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- BLOQUE 3: FICHA TÉCNICA DE FABRICACIÓN -->
+      <div class="bg-cyan-50/40 border border-cyan-200/70 rounded-2xl p-4 space-y-3.5">
+        <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider">
+          Ficha Técnica y Especificaciones
+        </h4>
+
+        <!-- Medidas en 3 campos -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Dimensiones Generales (en centímetros)</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="relative">
+              <input 
+                type="text" 
+                [(ngModel)]="nuevoProducto.largo" 
+                placeholder="Largo (ej. 200)" 
+                class="w-full pl-3 pr-9 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+              />
+              <span class="absolute right-3 top-2.5 text-[10px] font-bold text-slate-400">cm</span>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                [(ngModel)]="nuevoProducto.fondo" 
+                placeholder="Fondo (ej. 100)" 
+                class="w-full pl-3 pr-9 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+              />
+              <span class="absolute right-3 top-2.5 text-[10px] font-bold text-slate-400">cm</span>
+            </div>
+
+            <div class="relative">
+              <input 
+                type="text" 
+                [(ngModel)]="nuevoProducto.alto" 
+                placeholder="Alto (ej. 76)" 
+                class="w-full pl-3 pr-9 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+              />
+              <span class="absolute right-3 top-2.5 text-[10px] font-bold text-slate-400">cm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Materiales, Acabados y Herrajes con sugerencias -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Materiales</label>
+            <input 
+              type="text" 
+              list="cat-materiales"
+              [(ngModel)]="nuevoProducto.materiales" 
+              placeholder="Ej. Madera de parota..." 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+            />
+            <datalist id="cat-materiales">
+              <option *ngFor="let mat of materialesSugeridos" [value]="mat"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Acabados / Barniz</label>
+            <input 
+              type="text" 
+              list="cat-acabados"
+              [(ngModel)]="nuevoProducto.acabados" 
+              placeholder="Ej. Poliuretano mate..." 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+            />
+            <datalist id="cat-acabados">
+              <option *ngFor="let acab of acabadosSugeridos" [value]="acab"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Herrajes</label>
+            <input 
+              type="text" 
+              list="cat-herrajes"
+              [(ngModel)]="nuevoProducto.herrajes" 
+              placeholder="Ej. Correderas cierre lento..." 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]" 
+            />
+            <datalist id="cat-herrajes">
+              <option *ngFor="let her of herrajesSugeridos" [value]="her"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <!-- Descripción comercial -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Descripción Comercial y Detalles</label>
+          <textarea 
+            [(ngModel)]="nuevoProducto.descripcion" 
+            placeholder="Describe el diseño, comodidad, colores disponibles, tiempos de entrega o cuidados del mueble..." 
+            rows="2" 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc] resize-none"
+          ></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pie del Modal -->
+    <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+      <button 
+        type="button"
+        (click)="cerrarModalProducto()" 
+        class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all cursor-pointer">
+        Cancelar
+      </button>
+      <button 
+        type="button"
+        (click)="guardarProducto()" 
+        class="px-6 py-2.5 rounded-xl bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs transition-all shadow-md cursor-pointer">
+        {{ modoEdicionProducto ? 'Guardar Cambios' : 'Registrar Producto' }}
+      </button>
+    </div>
+
+  </div>
+</div>

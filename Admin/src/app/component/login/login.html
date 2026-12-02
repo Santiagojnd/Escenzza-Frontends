@@ -1,0 +1,88 @@
+<!-- ENCABEZADO EXCLUSIVO DEL LOGIN -->
+<header class="w-full font-sans">
+  <div class="bg-[#2b3238] text-white flex items-center px-8 py-3 border-b-4 border-[#1fb5c4] shadow-md">
+    <div class="flex items-center gap-4">
+      <!-- Logotipo Vectorial SVG Escenzza Muebles -->
+      <div class="w-14 h-14 flex-shrink-0 flex items-center justify-center">
+        <svg viewBox="0 0 120 120" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="56" fill="#1a2026" stroke="#1fb5c4" stroke-width="3.5" />
+          <g fill="#1fb5c4">
+            <rect x="38" y="20" width="13" height="33" />
+            <rect x="38" y="20" width="44" height="5" />
+            <rect x="38" y="34" width="41" height="4.5" />
+            <rect x="38" y="48.5" width="46" height="4.5" />
+            <circle cx="62" cy="29.5" r="2.2" />
+            <circle cx="62" cy="43.5" r="2.2" />
+            <polygon points="48,53 52,53 50,66 46,66" />
+            <polygon points="71,53 75,53 77,66 73,66" />
+            <polyline points="50,55 61.5,65 73,55" fill="none" stroke="#1fb5c4" stroke-width="3.8" stroke-linejoin="round" />
+          </g>
+          <text x="60" y="83" text-anchor="middle" font-family="'Arial Narrow', 'Roboto Condensed', sans-serif" font-weight="700" font-size="18.5" letter-spacing="-0.3">
+            <tspan fill="#1fb5c4">E</tspan><tspan fill="#ffffff">scenzza</tspan>
+          </text>
+          <text x="60" y="97" text-anchor="middle" font-family="'Arial Narrow', 'Roboto Condensed', sans-serif" font-weight="600" font-size="13" fill="#d1d5db">
+            Muebles
+          </text>
+        </svg>
+      </div>
+
+      <div>
+        <h1 class="text-xl font-black tracking-wide leading-none">
+          ESCENZZA <span class="text-[#1fb5c4] font-medium">MUEBLES</span>
+        </h1>
+        <p class="text-xs text-gray-400 mt-1 font-light">
+          Panel de Acceso
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENEDOR DEL FORMULARIO DE LOGIN -->
+<div class="min-h-[calc(100vh-280px)] bg-[#1a2026] flex items-center justify-center p-4 py-14 font-sans">
+  <div class="bg-[#2b3238] border-t-4 border-[#1fb5c4] rounded-2xl w-full max-w-md p-8 shadow-2xl">
+    
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-bold text-white mb-2">Iniciar Sesión</h2>
+      <p class="text-sm text-gray-400">Ingresa tus credenciales para continuar</p>
+    </div>
+
+    <div *ngIf="mensajeError" class="mb-5 p-3 rounded-lg bg-rose-500/20 border border-rose-500 text-rose-200 text-xs font-semibold text-center">
+      {{ mensajeError }}
+    </div>
+
+    <form (submit)="iniciarSesion($event)" class="space-y-5">
+      <div>
+        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Usuario / Correo</label>
+        <input 
+          type="email" 
+          name="correo"
+          [(ngModel)]="correo"
+          required
+          placeholder="Ej. admin@escenzza.com" 
+          class="w-full py-2.5 px-4 bg-[#38424b] text-white text-sm rounded-lg border border-gray-600 focus:outline-none focus:border-[#1fb5c4] focus:ring-1 focus:ring-[#1fb5c4] placeholder-gray-500 transition-all"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Contraseña</label>
+        <input 
+          type="password" 
+          name="password"
+          [(ngModel)]="password"
+          required
+          placeholder="••••••••" 
+          class="w-full py-2.5 px-4 bg-[#38424b] text-white text-sm rounded-lg border border-gray-600 focus:outline-none focus:border-[#1fb5c4] focus:ring-1 focus:ring-[#1fb5c4] placeholder-gray-500 transition-all"
+        />
+      </div>
+
+      <button 
+        type="submit" 
+        [disabled]="cargando"
+        class="w-full bg-[#1fb5c4] hover:bg-[#199ba8] disabled:opacity-50 text-white font-bold py-3 rounded-lg mt-4 transition-all shadow-md cursor-pointer">
+        {{ cargando ? 'Verificando...' : 'Ingresar al Sistema' }}
+      </button>
+    </form>
+
+  </div>
+</div>

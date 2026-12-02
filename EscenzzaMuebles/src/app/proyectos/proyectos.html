@@ -1,0 +1,512 @@
+
+<div class="min-h-screen bg-escenzza-light">
+
+  <!-- ENCABEZADO -->
+  <section
+    class="relative overflow-hidden bg-escenzza-black
+           px-6 py-20 text-white">
+
+    <div class="mx-auto max-w-7xl">
+
+      <span
+        class="text-xs font-bold uppercase
+               tracking-[0.3em] text-[#76D8EA]">
+        Escenzza Muebles
+      </span>
+
+      <h1
+        class="mt-5 max-w-3xl font-heading
+               text-4xl font-bold leading-tight
+               sm:text-5xl lg:text-6xl">
+        Proyectos que transforman espacios
+      </h1>
+
+      <p
+        class="mt-7 max-w-2xl text-base
+               leading-8 text-gray-300">
+        Conoce algunos de nuestros trabajos en mobiliario
+        para oficinas, recepciones y espacios personalizados.
+        Cada diseño busca combinar funcionalidad,
+        calidad y estilo.
+      </p>
+
+      <div
+        class="mt-8 h-1 w-24 rounded-full bg-escenzza">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALERÍA DE PROYECTOS -->
+  <section class="px-6 py-20 lg:px-8">
+
+    <div class="mx-auto max-w-7xl">
+
+      <!-- TÍTULO -->
+      <div class="text-center">
+
+        <span
+          class="text-xs font-bold uppercase
+                 tracking-[0.25em] text-escenzza-dark">
+          Nuestro trabajo
+        </span>
+
+        <h2
+          class="mt-4 font-heading text-3xl
+                 font-bold text-escenzza-black
+                 sm:text-4xl">
+          Galería de proyectos
+        </h2>
+
+        <p
+          class="mx-auto mt-5 max-w-2xl
+                 leading-8 text-escenzza-gray">
+          Explora nuestras propuestas de mobiliario
+          y encuentra inspiración para tu próximo espacio.
+        </p>
+
+      </div>
+
+      <!-- FILTROS -->
+      <div class="mt-12 flex flex-wrap justify-center gap-3">
+
+        @for (categoria of categorias; track categoria) {
+
+          <button
+            type="button"
+            (click)="seleccionarCategoria(categoria)"
+            [attr.aria-pressed]="categoriaSeleccionada === categoria"
+            class="rounded-full border px-6 py-3
+                   text-sm font-semibold transition"
+            [class.bg-escenzza-dark]="categoriaSeleccionada === categoria"
+            [class.text-white]="categoriaSeleccionada === categoria"
+            [class.border-escenzza-dark]="categoriaSeleccionada === categoria"
+            [class.bg-white]="categoriaSeleccionada !== categoria"
+            [class.text-escenzza-gray]="categoriaSeleccionada !== categoria"
+            [class.border-gray-200]="categoriaSeleccionada !== categoria">
+
+            {{ categoria }}
+
+          </button>
+
+        }
+
+      </div>
+
+      <!-- TARJETAS -->
+      <div
+        class="mt-14 grid gap-8
+               md:grid-cols-2 lg:grid-cols-3">
+
+        @for (proyecto of proyectosFiltrados; track proyecto.id) {
+
+          <article
+            class="group flex flex-col overflow-hidden
+                   rounded-2xl bg-white shadow-sm
+                   transition duration-300
+                   hover:-translate-y-1 hover:shadow-xl">
+
+            <!-- IMAGEN -->
+            <div class="h-72 overflow-hidden bg-gray-100">
+
+              <img
+                [src]="proyecto.imagen"
+                [alt]="proyecto.nombre"
+                loading="lazy"
+                class="h-full w-full object-cover
+                       transition duration-500
+                       group-hover:scale-105">
+
+            </div>
+
+            <!-- INFORMACIÓN -->
+            <div class="flex flex-1 flex-col p-7">
+
+              <span
+                class="text-xs font-bold uppercase
+                       tracking-[0.2em] text-escenzza-dark">
+                {{ proyecto.categoria }}
+              </span>
+
+              <h3
+                class="mt-3 min-h-14 font-heading
+                       text-xl font-bold text-escenzza-black">
+                {{ proyecto.nombre }}
+              </h3>
+
+              <p
+                class="mt-4 flex-1 text-sm
+                       leading-7 text-escenzza-gray">
+                {{ proyecto.descripcion }}
+              </p>
+
+              <a
+                [href]="cotizarProyecto(proyecto.nombre)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 inline-flex w-full
+                       items-center justify-center
+                       rounded-lg bg-escenzza-dark
+                       px-5 py-4 text-center
+                       text-sm font-semibold text-white
+                       transition hover:bg-escenzza-black">
+
+                Solicitar proyecto similar ↗
+
+              </a>
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <div
+            class="col-span-full py-16
+                   text-center text-gray-500">
+
+            No hay proyectos disponibles en esta categoría.
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPERIENCIA Y ALCANCE -->
+  <section class="bg-white px-6 py-20 lg:px-8">
+
+    <div class="mx-auto max-w-7xl">
+
+      <!-- ENCABEZADO DE LA SECCIÓN -->
+      <div class="mx-auto max-w-3xl text-center">
+
+        <span
+          class="text-xs font-bold uppercase
+                 tracking-[0.25em] text-escenzza-dark">
+          Nuestra trayectoria
+        </span>
+
+        <h2
+          class="mt-5 font-heading text-3xl
+                 font-bold text-escenzza-black
+                 sm:text-4xl">
+          Nuestra experiencia y alcance
+        </h2>
+
+        <p
+          class="mt-6 leading-8 text-escenzza-gray">
+          En Escenzza Muebles hemos participado
+          en proyectos que han llegado a distintos
+          estados de México, además de realizar
+          instalaciones de mobiliario en diferentes
+          localidades de Jalisco.
+        </p>
+
+      </div>
+
+      <!-- TARJETAS DE EXPERIENCIA -->
+      <div class="mt-14 grid gap-8 md:grid-cols-2">
+
+        <!-- ENVÍOS -->
+        <article
+          class="overflow-hidden rounded-2xl
+                 border border-gray-100
+                 bg-escenzza-light p-8
+                 shadow-sm sm:p-10">
+
+          <!-- ICONO -->
+          <div
+            class="flex h-16 w-16 items-center
+                   justify-center rounded-2xl
+                   bg-escenzza-ice text-3xl">
+            🚚
+          </div>
+
+          <span
+            class="mt-7 block text-xs
+                   font-bold uppercase
+                   tracking-[0.2em] text-escenzza-dark">
+            Alcance nacional
+          </span>
+
+          <h3
+            class="mt-3 font-heading text-2xl
+                   font-bold text-escenzza-black">
+            Envíos de mobiliario
+          </h3>
+
+          <p
+            class="mt-5 text-sm leading-8
+                   text-escenzza-gray">
+            Hemos realizado envíos de mobiliario
+            para proyectos importantes en diferentes
+            estados de la República Mexicana.
+          </p>
+
+          <!-- LUGARES -->
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+
+            @for (lugar of [
+              'Ciudad de México',
+              'Tamaulipas',
+              'Durango',
+              'Querétaro'
+            ]; track lugar) {
+
+              <div
+                class="flex items-center gap-3
+                       rounded-xl border border-gray-100
+                       bg-white px-4 py-4">
+
+                <span class="text-lg text-escenzza-dark">
+                  📍
+                </span>
+
+                <span
+                  class="text-sm font-semibold
+                         text-escenzza-black">
+                  {{ lugar }}
+                </span>
+
+              </div>
+
+            }
+
+          </div>
+
+        </article>
+
+        <!-- INSTALACIONES -->
+        <article
+          class="overflow-hidden rounded-2xl
+                 border border-gray-100
+                 bg-escenzza-light p-8
+                 shadow-sm sm:p-10">
+
+          <!-- ICONO -->
+          <div
+            class="flex h-16 w-16 items-center
+                   justify-center rounded-2xl
+                   bg-escenzza-ice text-3xl">
+            🛠️
+          </div>
+
+          <span
+            class="mt-7 block text-xs
+                   font-bold uppercase
+                   tracking-[0.2em] text-escenzza-dark">
+            Experiencia en Jalisco
+          </span>
+
+          <h3
+            class="mt-3 font-heading text-2xl
+                   font-bold text-escenzza-black">
+            Instalación de muebles
+          </h3>
+
+          <p
+            class="mt-5 text-sm leading-8
+                   text-escenzza-gray">
+            Nuestro equipo ha participado
+            en instalaciones de mobiliario
+            en diferentes localidades del
+            estado de Jalisco.
+          </p>
+
+          <!-- LUGARES -->
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+
+            @for (lugar of [
+              'Tequila',
+              'Tepatitlán',
+              'Tapalpa',
+              'Mazamitla',
+              'Puerto Vallarta'
+            ]; track lugar) {
+
+              <div
+                class="flex items-center gap-3
+                       rounded-xl border border-gray-100
+                       bg-white px-4 py-4">
+
+                <span class="text-lg text-escenzza-dark">
+                  📍
+                </span>
+
+                <span
+                  class="text-sm font-semibold
+                         text-escenzza-black">
+                  {{ lugar }}
+                </span>
+
+              </div>
+
+            }
+
+          </div>
+
+        </article>
+
+      </div>
+
+      <!-- BLOQUE DE CONTACTO -->
+      <div
+        class="mt-12 rounded-2xl
+               bg-escenzza-dark px-8 py-12
+               text-center text-white">
+
+        <h3
+          class="font-heading text-2xl
+                 font-bold sm:text-3xl">
+          ¿Tu proyecto está en otra ciudad?
+        </h3>
+
+        <p
+          class="mx-auto mt-5 max-w-2xl
+                 leading-8 text-white/90">
+          Cuéntanos dónde necesitas tu mobiliario
+          y consulta las opciones disponibles
+          de fabricación, envío e instalación
+          para tu proyecto.
+        </p>
+
+        <a
+          href="https://wa.me/523316229602?text=Hola%2C%20quiero%20consultar%20la%20disponibilidad%20de%20envio%20o%20instalacion%20de%20mobiliario%20para%20mi%20proyecto."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center
+                 justify-center rounded-lg
+                 bg-white px-8 py-4
+                 text-sm font-bold
+                 text-escenzza-dark
+                 transition hover:bg-escenzza-ice">
+
+          Consultar cobertura por WhatsApp ↗
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROYECTOS PERSONALIZADOS -->
+  <section class="bg-escenzza-light px-6 py-20 lg:px-8">
+
+    <div
+      class="mx-auto grid max-w-7xl
+             items-center gap-12 lg:grid-cols-2">
+
+      <div>
+
+        <span
+          class="text-xs font-bold uppercase
+                 tracking-[0.25em] text-escenzza-dark">
+          Hecho para tu espacio
+        </span>
+
+        <h2
+          class="mt-5 font-heading text-3xl
+                 font-bold leading-tight
+                 text-escenzza-black sm:text-4xl">
+          Diseñamos muebles de acuerdo con tus necesidades
+        </h2>
+
+        <p
+          class="mt-6 leading-8 text-escenzza-gray">
+          En Escenzza Muebles trabajamos
+          con soluciones de mobiliario adaptadas
+          a las características y necesidades
+          de cada espacio.
+        </p>
+
+        <p
+          class="mt-4 leading-8 text-escenzza-gray">
+          Podemos ayudarte a solicitar una propuesta
+          para recepciones, estaciones de trabajo,
+          muebles de almacenamiento y proyectos especiales.
+        </p>
+
+        <a
+          [href]="cotizarPersonalizado()"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-9 inline-flex items-center
+                 justify-center rounded-lg
+                 bg-escenzza-dark px-8 py-4
+                 text-sm font-semibold text-white
+                 transition hover:bg-escenzza-black">
+
+          Solicitar proyecto personalizado ↗
+
+        </a>
+
+      </div>
+
+      <div class="overflow-hidden rounded-2xl shadow-lg">
+
+        <img
+          src="/imagenes/proyectos/recepcion-curva-fabricacion.jpeg"
+          alt="Proceso de fabricación de mobiliario personalizado"
+          loading="lazy"
+          class="h-[400px] w-full object-cover
+                 lg:h-[500px]">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACTO FINAL -->
+  <section
+    class="bg-escenzza-black px-6
+           py-20 text-center text-white">
+
+    <div class="mx-auto max-w-3xl">
+
+      <span
+        class="text-xs font-bold uppercase
+               tracking-[0.25em] text-[#76D8EA]">
+        Hablemos de tu proyecto
+      </span>
+
+      <h2
+        class="mt-5 font-heading text-3xl
+               font-bold sm:text-4xl">
+        Hagamos realidad tu próximo espacio
+      </h2>
+
+      <p
+        class="mx-auto mt-6 max-w-xl
+               leading-8 text-gray-300">
+        Cuéntanos qué tipo de mobiliario necesitas.
+        Nuestro equipo podrá orientarte
+        sobre las opciones disponibles.
+      </p>
+
+      <a
+        [href]="cotizarPersonalizado()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-9 inline-flex rounded-lg
+               bg-escenzza-dark px-9 py-4
+               font-semibold text-white
+               transition hover:bg-escenzza">
+
+        Solicitar información por WhatsApp ↗
+
+      </a>
+
+    </div>
+
+  </section>
+
+</div>

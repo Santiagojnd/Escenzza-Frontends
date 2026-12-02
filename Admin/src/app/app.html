@@ -1,0 +1,17 @@
+<!-- Encabezado principal: Solo aparece si NO estamos en el login -->
+<div class="sticky top-0 z-50" *ngIf="mostrarEncabezado">
+  <app-encabezado></app-encabezado>
+</div>
+
+<!-- Contenedor dinámico -->
+<main
+  class="w-full"
+  [ngClass]="mostrarEncabezado ? 'min-h-screen bg-slate-100 p-8 pb-14' : 'bg-[#1a2026]'"
+>
+  <div [ngClass]="mostrarEncabezado ? 'max-w-7xl mx-auto' : ''">
+    <router-outlet></router-outlet>
+  </div>
+</main>
+
+<!-- Pie de página como componente separado -->
+<app-pie-pagina [mostrarEnlaces]="mostrarEncabezado"></app-pie-pagina>

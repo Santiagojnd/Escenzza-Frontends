@@ -1,0 +1,82 @@
+<footer class="admin-footer">
+  <div class="footer-container" [class.sin-navegacion]="!mostrarEnlaces">
+    <!-- Columna 1: Marca y Estado -->
+    <div class="footer-section brand-col">
+      <div class="brand-title">
+        <span class="brand-white">ESCENZZA</span>
+        <span class="brand-cyan"> MUEBLES</span>
+      </div>
+      <p class="brand-desc">
+        Sistema integral de gestión de inventario, pedidos y catálogo. Uso exclusivo para personal autorizado.
+      </p>
+      <div class="system-status">
+        <span class="status-dot"></span>
+        <span>Sistema operativo · v2.4.0</span>
+      </div>
+    </div>
+
+    <!-- Columna 2: Enlaces Rápidos (Solo visible dentro del sistema) -->
+    @if (mostrarEnlaces) {
+      <div class="footer-section">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a routerLink="/inicio">Panel Principal</a></li>
+          <li><a routerLink="/pedidos">Gestión de Pedidos</a></li>
+          <li><a routerLink="/clientes">Directorio de Clientes</a></li>
+          <li><a routerLink="/catalogo">Catálogo de Muebles</a></li>
+        </ul>
+      </div>
+    }
+
+    <!-- Columna 3: Legal y Políticas -->
+    <div class="footer-section">
+      <h4>Legal y Cumplimiento</h4>
+      <ul>
+        <li><button type="button" (click)="abrirModal('terminos')">Términos y Condiciones de Uso</button></li>
+        <li><button type="button" (click)="abrirModal('privacidad')">Aviso de Privacidad</button></li>
+        <li><button type="button" (click)="abrirModal('confidencialidad')">Política de Confidencialidad</button></li>
+        <li><button type="button" (click)="abrirModal('seguridad')">Seguridad de Datos</button></li>
+      </ul>
+    </div>
+
+    <!-- Columna 4: Soporte Técnico -->
+    <div class="footer-section">
+      <h4>Soporte Interno</h4>
+      <ul class="contact-list">
+        <li>TI / Sistemas: <span>soporte&#64;escenzzamuebles.com</span></li>
+        <li>Horario: <span>Lun - Vie, 9:00 - 18:00</span></li>
+        <li><button type="button" class="link-cyan" (click)="abrirModal('soporte')">Reportar un problema</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Barra inferior -->
+  <div class="footer-bottom">
+    <p>© 2026 <strong class="brand-white">ESCENZZA</strong> <strong class="brand-cyan">MUEBLES</strong> · PANEL DE ADMINISTRACIÓN WEB</p>
+    <div class="bottom-links">
+      <button type="button" (click)="abrirModal('terminos')">Términos</button>
+      <span>•</span>
+      <button type="button" (click)="abrirModal('privacidad')">Privacidad</button>
+      <span>•</span>
+      <button type="button" (click)="abrirModal('cookies')">Cookies</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal Legal -->
+@if (modalActivo) {
+  <div class="legal-backdrop" (click)="cerrarModal()">
+    <div class="legal-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ contenidoActual.titulo }}</h3>
+        <button type="button" class="close-btn" (click)="cerrarModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>{{ contenidoActual.texto }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-accept" (click)="cerrarModal()">Entendido</button>
+      </div>
+    </div>
+  </div>
+}

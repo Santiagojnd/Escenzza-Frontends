@@ -1,0 +1,608 @@
+<div class="space-y-6 font-sans">
+  
+  <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-sm font-black text-slate-800 uppercase tracking-wide">GESTIÓN DE COTIZACIONES</h2>
+        <p class="text-[11px] font-bold text-slate-400 tracking-wider mt-0.5">COTIZACIONES DE MUEBLES, ESPECIFICACIONES TÉCNICAS Y SEGUIMIENTO</p>
+      </div>
+      
+      <button 
+        (click)="abrirModal()" 
+        class="bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-base font-bold">+</span> NUEVA COTIZACIÓN
+      </button>
+    </div>
+
+    <!-- Buscador y filtro de cotizaciones -->
+    <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100">
+      <div class="relative flex-1">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </span>
+        <input
+          type="text"
+          [(ngModel)]="terminoBusqueda"
+          placeholder="Buscar cotización por folio, cliente, teléfono, material, acabado o mueble..."
+          class="w-full py-2.5 pl-10 pr-9 bg-slate-50 text-slate-700 text-xs rounded-xl border border-slate-200 focus:outline-none focus:bg-white focus:border-[#00a8cc] focus:ring-1 focus:ring-[#00a8cc] placeholder-slate-400 transition-all"
+        />
+        <button
+          *ngIf="terminoBusqueda"
+          type="button"
+          (click)="terminoBusqueda = ''"
+          class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
+        >
+          Limpiar
+        </button>
+      </div>
+
+      <select
+        [(ngModel)]="filtroEstado"
+        class="sm:w-52 px-3.5 py-2.5 bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:bg-white focus:border-[#00a8cc] cursor-pointer"
+      >
+        <option value="">Todos los estados</option>
+        <option value="pendiente">Pendiente</option>
+        <option value="enviada">Enviada</option>
+        <option value="aprobada">Aprobada</option>
+        <option value="en_fabricacion">En Fabricación</option>
+        <option value="entregada">Entregada</option>
+        <option value="rechazada">Rechazada</option>
+        <option value="cancelada">Cancelada</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="cotizacionesFiltradas.length === 0" class="bg-white rounded-2xl p-10 text-center border border-slate-200/70 shadow-sm">
+    <p class="text-sm font-bold text-slate-600">
+      {{ (terminoBusqueda || filtroEstado) ? 'No se encontraron cotizaciones con esos criterios' : 'Aún no hay cotizaciones registradas' }}
+    </p>
+  </div>
+
+  <div class="space-y-4">
+    <div *ngFor="let cot of cotizacionesFiltradas" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/70 hover:border-[#00a8cc]/40 transition-all">
+      
+      <!-- ENCABEZADO DE LA COTIZACIÓN -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="text-base font-black text-slate-800">{{ cot.codigo || ('COT-' + cot.id) }}</span>
+          
+          <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full border"
+                [ngClass]="{
+                  'text-amber-700 bg-amber-50 border-amber-200': cot.estado === 'pendiente',
+                  'text-sky-700 bg-sky-50 border-sky-200': cot.estado === 'enviada',
+                  'text-emerald-700 bg-emerald-50 border-emerald-200': cot.estado === 'aprobada' || cot.estado === 'entregada',
+                  'text-indigo-700 bg-indigo-50 border-indigo-200': cot.estado === 'en_fabricacion',
+                  'text-rose-700 bg-rose-50 border-rose-200': cot.estado === 'rechazada' || cot.estado === 'cancelada'
+                }">
+            {{ formatearEstado(cot.estado) }}
+          </span>
+
+          <span class="px-2.5 py-0.5 text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200/60 rounded-full">
+            Canal: {{ formatearCanal(cot.canal) }}
+          </span>
+
+          <span *ngIf="cot.fecha_entrega" class="px-2.5 py-0.5 text-[11px] font-bold text-cyan-700 bg-cyan-50 border border-cyan-200/60 rounded-full">
+            Entrega: {{ cot.fecha_entrega }}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Cambio rápido de estado -->
+          <select
+            [ngModel]="cot.estado"
+            (ngModelChange)="cambiarEstadoRapido(cot, $event)"
+            class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-700 focus:outline-none focus:border-[#00a8cc] cursor-pointer"
+            title="Cambiar estado de la cotización"
+          >
+            <option value="pendiente">Pendiente</option>
+            <option value="enviada">Enviada</option>
+            <option value="aprobada">Aprobada</option>
+            <option value="en_fabricacion">En Fabricación</option>
+            <option value="entregada">Entregada</option>
+            <option value="rechazada">Rechazada</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+
+          <button 
+            (click)="editarCotizacion(cot)" 
+            class="bg-slate-100 hover:bg-[#00a8cc] hover:text-white text-slate-700 px-3 py-1.5 rounded-lg transition-all text-[11px] font-bold cursor-pointer">
+            Editar
+          </button>
+          <button 
+            (click)="eliminarCotizacion(cot)" 
+            class="bg-slate-100 hover:bg-rose-500 hover:text-white text-slate-700 px-3 py-1.5 rounded-lg transition-all text-[11px] font-bold cursor-pointer">
+            Eliminar
+          </button>
+        </div>
+      </div>
+
+      <!-- CUERPO DE LA COTIZACIÓN -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 py-4">
+        <!-- Columna Cliente -->
+        <div class="lg:col-span-1 space-y-1">
+          <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">Cliente / Contacto</span>
+          <h3 class="text-sm font-extrabold text-slate-800">
+            <span *ngIf="cot.cliente_id" class="text-[#00a8cc]">[ID: {{ cot.cliente_id }}] </span>
+            {{ cot.cliente?.nombre || cot.nombre_contacto || 'Cliente sin nombre' }}
+          </h3>
+          <p class="text-xs font-bold text-rose-500" *ngIf="cot.telefono_contacto || cot.cliente?.telefono">
+            Tel: {{ cot.telefono_contacto || cot.cliente?.telefono }}
+          </p>
+          <p class="text-xs font-semibold text-slate-500" *ngIf="cot.correo_contacto || cot.cliente?.correo">
+            Correo: {{ cot.correo_contacto || cot.cliente?.correo }}
+          </p>
+
+          <div *ngIf="cot.observaciones" class="mt-3 pt-2.5 border-t border-slate-100">
+            <span class="text-[10px] font-bold text-slate-400 uppercase block">Observaciones Generales</span>
+            <p class="text-xs text-slate-600 italic mt-0.5">{{ cot.observaciones }}</p>
+          </div>
+        </div>
+
+        <!-- Columna Partidas de Muebles Cotizados -->
+        <div class="lg:col-span-2 space-y-2.5">
+          <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">
+            Muebles Cotizados ({{ (cot.detalles || []).length }})
+          </span>
+          
+          <div *ngFor="let detalle of cot.detalles" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-slate-800">
+                {{ detalle.cantidad }}x {{ detalle.nombre_mueble }}
+              </h4>
+              <span *ngIf="detalle.medidas" class="px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-700">
+                Medidas: {{ detalle.medidas }}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-600">
+              <p *ngIf="$any(detalle).material_principal">
+                <strong>Material principal:</strong> {{ $any(detalle).material_principal }}
+              </p>
+              <p *ngIf="$any(detalle).acabado">
+                <strong>Acabado:</strong> {{ $any(detalle).acabado }}
+              </p>
+              <p *ngIf="$any(detalle).herrajes">
+                <strong>Herrajes:</strong> {{ $any(detalle).herrajes }}
+              </p>
+              <p *ngIf="$any(detalle).especificaciones_material">
+                <strong>Espec. material:</strong> {{ $any(detalle).especificaciones_material }}
+              </p>
+            </div>
+
+            <p *ngIf="$any(detalle).observaciones" class="text-xs text-slate-500 italic border-t border-slate-200/60 pt-1.5">
+              <strong>Notas de partida:</strong> {{ $any(detalle).observaciones }}
+            </p>
+
+            <!-- Archivo Isométrico adjunto -->
+            <div *ngIf="$any(detalle).archivo_isometrico" class="pt-1.5 flex items-center gap-3">
+              <img 
+                *ngIf="$any(detalle).archivo_es_imagen" 
+                [src]="resolverUrlArchivo($any(detalle).archivo_isometrico)" 
+                alt="Isométrico" 
+                class="h-14 w-20 object-cover rounded-lg border border-slate-200 bg-white"
+              />
+              <a 
+                [href]="resolverUrlArchivo($any(detalle).archivo_isometrico)" 
+                target="_blank" 
+                class="text-xs font-bold text-[#00a8cc] hover:underline">
+                Abrir archivo isométrico / plano
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIE DE TARJETA: TOTAL ESTIMADO -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-[11px] font-bold text-slate-400 uppercase">Total Estimado de Cotización</span>
+        <span class="text-lg font-black text-slate-800">
+          {{ cot.total_estimado !== null ? ('$' + (cot.total_estimado | number)) : 'Pendiente de cotizar' }}
+          <span *ngIf="cot.total_estimado !== null" class="text-xs font-semibold text-slate-400">MXN</span>
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL PROFESIONAL: NUEVA / EDITAR COTIZACIÓN              -->
+<!-- ========================================================= -->
+<div 
+  *ngIf="mostrarModal" 
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+>
+  <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl border border-slate-100 font-sans max-h-[92vh] flex flex-col overflow-hidden">
+    
+    <!-- Cabecera oscura profesional -->
+    <div class="px-6 py-5 bg-[#2b3238] text-white border-b-4 border-[#1fb5c4] flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-[#1fb5c4]/20 text-[#1fb5c4] border border-[#1fb5c4]/40">
+            Cotización y Taller
+          </span>
+          <span *ngIf="editandoId !== null && nuevaCotizacion.codigo" class="text-xs font-bold text-slate-300">
+            Folio: {{ nuevaCotizacion.codigo }}
+          </span>
+          <span *ngIf="editandoId === null" class="text-[11px] text-slate-400">
+            Folio asignado automáticamente
+          </span>
+        </div>
+        <h3 class="text-lg font-extrabold tracking-wide mt-1">
+          {{ editandoId !== null ? 'Editar Cotización' : 'Nueva Cotización' }}
+        </h3>
+      </div>
+
+      <button
+        type="button"
+        (click)="cerrarModal()"
+        class="px-3 py-1 rounded-lg bg-white/10 hover:bg-rose-500 text-white text-xs font-bold transition-all cursor-pointer"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <!-- Cuerpo con Scroll -->
+    <div class="p-6 overflow-y-auto space-y-5">
+
+      <!-- SECCIÓN 1: DATOS DEL CLIENTE Y CANAL -->
+      <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+        <h4 class="text-xs font-black text-slate-700 uppercase tracking-wider">
+          Datos del Cliente y Contacto
+        </h4>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Cliente Registrado (Opcional)</label>
+            <select 
+              [(ngModel)]="nuevaCotizacion.cliente_id" 
+              (change)="onClienteSeleccionado()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#00a8cc] cursor-pointer"
+            >
+              <option [ngValue]="null">-- Prospecto / Cliente sin cuenta --</option>
+              <option *ngFor="let c of listaClientes" [ngValue]="c.id">
+                [ID: {{ c.id }}] {{ c.nombre }}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Contacto *</label>
+            <input 
+              type="text" 
+              [(ngModel)]="nuevaCotizacion.nombre_contacto" 
+              placeholder="Ej. Erick Robles Alvarez" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Teléfono / WhatsApp *</label>
+            <input 
+              type="text" 
+              [(ngModel)]="nuevaCotizacion.telefono_contacto" 
+              placeholder="Ej. 33 1135 0227" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Correo Electrónico *</label>
+            <input 
+              type="email" 
+              [(ngModel)]="nuevaCotizacion.correo_contacto" 
+              placeholder="Ej. cliente@correo.com" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Estado de la Cotización</label>
+            <select 
+              [(ngModel)]="nuevaCotizacion.estado" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#00a8cc] cursor-pointer"
+            >
+              <option value="pendiente">Pendiente</option>
+              <option value="enviada">Enviada</option>
+              <option value="aprobada">Aprobada</option>
+              <option value="en_fabricacion">En Fabricación</option>
+              <option value="entregada">Entregada</option>
+              <option value="rechazada">Rechazada</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Canal de Solicitud</label>
+            <select 
+              [(ngModel)]="nuevaCotizacion.canal" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#00a8cc] cursor-pointer"
+            >
+              <option value="whatsapp">WhatsApp</option>
+              <option value="presencial">Presencial / Tienda</option>
+              <option value="web">Página Web</option>
+              <option value="telefono">Teléfono</option>
+              <option value="correo">Correo</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2: PARTIDAS / MUEBLES DE LA COTIZACIÓN -->
+      <div class="bg-cyan-50/40 border border-cyan-200/70 rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider">
+            Muebles y Especificaciones Técnicas ({{ detallesForm.length }})
+          </h4>
+
+          <button
+            type="button"
+            (click)="agregarPartida()"
+            class="px-3 py-1.5 rounded-xl bg-[#00a8cc] hover:bg-[#0092b3] text-white text-[11px] font-bold transition-all cursor-pointer"
+          >
+            + Agregar otro mueble
+          </button>
+        </div>
+
+        <div *ngFor="let det of detallesForm; let i = index" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-black text-[#00a8cc] uppercase">Partida #{{ i + 1 }}</span>
+            <button
+              *ngIf="detallesForm.length > 1"
+              type="button"
+              (click)="eliminarPartida(i)"
+              class="text-[11px] font-bold text-rose-500 hover:underline cursor-pointer"
+            >
+              Quitar partida
+            </button>
+          </div>
+
+          <!-- Selección rápida desde el catálogo o captura personalizada -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Base del Catálogo (Opcional)</label>
+              <select
+                [(ngModel)]="det.producto_id"
+                (change)="onProductoCatalogoSeleccionado(det)"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-slate-50 focus:outline-none focus:border-[#00a8cc] cursor-pointer"
+              >
+                <option [ngValue]="null">-- Diseño a medida --</option>
+                <option *ngFor="let prod of listaProductos" [ngValue]="prod.id">
+                  {{ prod.sku ? prod.sku + ' - ' : '' }}{{ prod.nombre }}
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Mueble *</label>
+              <input 
+                type="text" 
+                [(ngModel)]="det.nombre_mueble" 
+                placeholder="Ej. Escritorio ejecutivo en L" 
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Cantidad</label>
+              <input 
+                type="number" 
+                [(ngModel)]="det.cantidad" 
+                (change)="recalcularTotalEstimado()"
+                min="1"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:border-[#00a8cc]"
+              />
+            </div>
+          </div>
+
+          <!-- Medidas en 3 campos -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Dimensiones Generales (en centímetros)</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="relative">
+                <input 
+                  type="text" 
+                  [(ngModel)]="det.largo" 
+                  placeholder="Largo (ej. 180)" 
+                  class="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+                />
+                <span class="absolute right-3 top-2 text-[10px] font-bold text-slate-400">cm</span>
+              </div>
+
+              <div class="relative">
+                <input 
+                  type="text" 
+                  [(ngModel)]="det.fondo" 
+                  placeholder="Fondo (ej. 160)" 
+                  class="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+                />
+                <span class="absolute right-3 top-2 text-[10px] font-bold text-slate-400">cm</span>
+              </div>
+
+              <div class="relative">
+                <input 
+                  type="text" 
+                  [(ngModel)]="det.alto" 
+                  placeholder="Alto (ej. 75)" 
+                  class="w-full pl-3 pr-9 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+                />
+                <span class="absolute right-3 top-2 text-[10px] font-bold text-slate-400">cm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Material principal, Acabado y Herrajes -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Material Principal</label>
+              <input 
+                type="text" 
+                [attr.list]="'cot-mat-' + i"
+                [(ngModel)]="det.material_principal" 
+                placeholder="Ej. Melamina de 16 mm..." 
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+              />
+              <datalist [id]="'cot-mat-' + i">
+                <option *ngFor="let mat of materialesSugeridos" [value]="mat"></option>
+              </datalist>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Acabado / Tono</label>
+              <input 
+                type="text" 
+                [attr.list]="'cot-acab-' + i"
+                [(ngModel)]="det.acabado" 
+                placeholder="Ej. Nogal y negro..." 
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+              />
+              <datalist [id]="'cot-acab-' + i">
+                <option *ngFor="let acab of acabadosSugeridos" [value]="acab"></option>
+              </datalist>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Herrajes</label>
+              <input 
+                type="text" 
+                [attr.list]="'cot-her-' + i"
+                [(ngModel)]="det.herrajes" 
+                placeholder="Ej. Correderas telescópicas..." 
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+              />
+              <datalist [id]="'cot-her-' + i">
+                <option *ngFor="let her of herrajesSugeridos" [value]="her"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <!-- Especificaciones del material y notas de partida -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Especificaciones del Material</label>
+              <input 
+                type="text" 
+                [(ngModel)]="det.especificaciones_material" 
+                placeholder="Ej. Cubierta de 28 mm con cubrecanto PVC..." 
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Observaciones de este mueble</label>
+              <input 
+                type="text" 
+                [(ngModel)]="det.observaciones" 
+                placeholder="Ej. Pasacables metálico al centro, niveladores..." 
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+              />
+            </div>
+          </div>
+
+          <!-- Archivo Isométrico / Plano de la partida -->
+          <div *ngIf="editandoId === null || det.archivo_isometrico" class="pt-1">
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-[11px] font-bold text-slate-600">Archivo Isométrico o Plano (Imagen o PDF)</label>
+              <a *ngIf="det.archivo_isometrico" [href]="resolverUrlArchivo(det.archivo_isometrico)" target="_blank" class="text-[11px] font-bold text-[#00a8cc] underline">
+                Ver archivo actual
+              </a>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <img 
+                *ngIf="det.vista_previa" 
+                [src]="det.vista_previa" 
+                alt="Vista previa isométrico" 
+                class="h-14 w-20 object-cover rounded-lg border border-[#00a8cc]"
+              />
+              <img 
+                *ngIf="!det.vista_previa && det.archivo_isometrico && det.archivo_es_imagen" 
+                [src]="resolverUrlArchivo(det.archivo_isometrico)" 
+                alt="Isométrico actual" 
+                class="h-14 w-20 object-cover rounded-lg border border-slate-200"
+              />
+              <input 
+                *ngIf="editandoId === null"
+                type="file" 
+                accept="image/*,.pdf" 
+                (change)="onIsometricoSelected($event, det)" 
+                class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-[#00a8cc] file:mr-2.5 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-cyan-50 file:text-[#00a8cc] hover:file:bg-cyan-100 cursor-pointer"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 3: ENTREGA, OBSERVACIONES GENERALES Y TOTAL -->
+      <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+        <h4 class="text-xs font-black text-slate-700 uppercase tracking-wider">
+          Entrega y Presupuesto Total
+        </h4>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Fecha de Entrega Estimada</label>
+            <input 
+              type="date" 
+              [(ngModel)]="nuevaCotizacion.fecha_entrega" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Total Estimado (Pesos MXN)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-2.5 text-xs font-bold text-slate-400">$</span>
+              <input 
+                type="number" 
+                [(ngModel)]="nuevaCotizacion.total_estimado" 
+                placeholder="0.00" 
+                class="w-full pl-7 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">
+            Observaciones Generales de la Cotización (Condiciones de pago, flete, instalación, vigencia...)
+          </label>
+          <textarea 
+            rows="2"
+            [(ngModel)]="nuevaCotizacion.observaciones" 
+            placeholder="Ej. Anticipo del 50% para iniciar fabricación, incluye flete e instalación en ZMG..." 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc] resize-none"
+          ></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pie del Modal con Botones -->
+    <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+      <button 
+        type="button"
+        (click)="cerrarModal()" 
+        class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all cursor-pointer"
+      >
+        Cancelar
+      </button>
+
+      <button 
+        type="button"
+        (click)="guardarCotizacion()" 
+        class="px-6 py-2.5 rounded-xl bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs transition-all shadow-md cursor-pointer"
+      >
+        {{ editandoId !== null ? 'Guardar Cambios' : 'Registrar Cotización' }}
+      </button>
+    </div>
+
+  </div>
+</div>

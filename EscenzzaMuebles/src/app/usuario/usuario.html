@@ -1,0 +1,448 @@
+
+<div class="min-h-screen bg-escenzza-light">
+
+  <!-- ENCABEZADO -->
+  <section class="bg-escenzza-black px-6 py-16 text-white">
+
+    <div class="mx-auto max-w-7xl">
+
+      <span class="text-xs font-bold uppercase
+                   tracking-[0.25em] text-[#76D8EA]">
+        ESCENZZA MUEBLES
+      </span>
+
+      <h1 class="mt-4 font-heading text-4xl
+                 font-bold sm:text-5xl">
+        Mi perfil
+      </h1>
+
+      <p class="mt-5 text-gray-300">
+        Consulta y actualiza tu información personal.
+      </p>
+
+      <div class="mt-7 h-1 w-20 rounded-full
+                  bg-escenzza"></div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTENIDO -->
+  <section class="px-5 py-12 lg:px-8">
+
+    <div class="mx-auto grid max-w-7xl gap-8
+                lg:grid-cols-3">
+
+      <!-- FOTO Y DATOS GENERALES -->
+      <aside class="lg:col-span-1">
+
+        <div class="rounded-2xl bg-white
+                    p-7 text-center shadow-sm">
+
+          <!-- FOTO -->
+          <div class="mx-auto h-40 w-40
+                      overflow-hidden rounded-full
+                      border-4 border-[#DDF1F6]
+                      bg-[#EAF6F9]">
+
+            @if (perfil.foto) {
+
+              <img
+                [src]="perfil.foto"
+                alt="Foto de perfil del cliente"
+                class="h-full w-full object-cover">
+
+            } @else {
+
+              <div class="flex h-full w-full
+                          items-center justify-center">
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="75"
+                  height="75"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#087F9F"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 21a8 8 0 0 1 16 0"></path>
+
+                </svg>
+
+              </div>
+
+            }
+
+          </div>
+
+          <!-- NOMBRE -->
+          <h2 class="mt-6 break-words font-heading
+                     text-xl font-bold text-gray-900">
+
+            {{ perfil.nombre || 'Nombre del cliente' }}
+
+          </h2>
+
+          <p class="mt-2 text-sm text-gray-500">
+            Perfil de cliente
+          </p>
+
+          <!-- CORREO -->
+          <p class="mt-2 break-all text-sm text-gray-500">
+            {{ perfil.correo }}
+          </p>
+
+          <!-- CAMBIAR FOTOGRAFÍA -->
+          <input
+            #fotoInput
+            id="fotoPerfil"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="seleccionarFoto($event)"
+            class="sr-only">
+
+          <label
+            for="fotoPerfil"
+            class="mt-7 flex cursor-pointer
+                   items-center justify-center
+                   rounded-lg bg-[#087F9F]
+                   px-5 py-3 text-sm font-bold
+                   text-white transition
+                   hover:bg-[#065E79]">
+
+            Cambiar fotografía
+
+          </label>
+
+          @if (perfil.foto) {
+
+            <button
+              type="button"
+              (click)="quitarFoto(); fotoInput.value = ''"
+              class="mt-4 text-sm font-semibold
+                     text-red-600 hover:underline">
+
+              Eliminar fotografía
+
+            </button>
+
+          }
+
+          <p class="mt-5 text-xs leading-6
+                    text-gray-500">
+            Formatos JPG, PNG o WEBP.
+            Tamaño máximo: 1 MB.
+          </p>
+
+        </div>
+
+        <!-- ENLACES DEL CLIENTE -->
+        <div class="mt-6 rounded-2xl
+                    bg-white p-6 shadow-sm">
+
+          <h3 class="font-heading text-lg
+                     font-bold text-gray-900">
+            Mi cuenta
+          </h3>
+
+          <div class="mt-5 flex flex-col gap-3">
+
+            <a
+              routerLink="/catalogo"
+              class="rounded-lg px-4 py-3
+                     text-sm font-semibold
+                     text-gray-700 transition
+                     hover:bg-[#EAF6F9]">
+
+              Ver catálogo de muebles →
+
+            </a>
+
+            <a
+              routerLink="/carrito"
+              class="rounded-lg px-4 py-3
+                     text-sm font-semibold
+                     text-gray-700 transition
+                     hover:bg-[#EAF6F9]">
+
+              Mi carrito →
+
+            </a>
+
+            <a
+              routerLink="/cotizaciones"
+              class="rounded-lg px-4 py-3
+                     text-sm font-semibold
+                     text-gray-700 transition
+                     hover:bg-[#EAF6F9]">
+
+              Solicitar cotización →
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+      <!-- FORMULARIO DEL PERFIL -->
+      <div class="lg:col-span-2">
+
+        <div class="rounded-2xl
+                    bg-white p-7 shadow-sm sm:p-10">
+
+          <div class="border-b border-gray-100 pb-7">
+
+            <span class="text-xs font-bold uppercase
+                         tracking-widest text-[#087F9F]">
+              INFORMACIÓN PERSONAL
+            </span>
+
+            <h2 class="mt-3 font-heading text-2xl
+                       font-bold text-gray-900">
+              Datos de mi perfil
+            </h2>
+
+            <p class="mt-3 text-sm text-gray-500">
+              Completa los siguientes campos
+              con tu información.
+            </p>
+
+          </div>
+
+          <form
+            #formPerfil="ngForm"
+            (ngSubmit)="guardarPerfil(formPerfil)"
+            novalidate
+            class="mt-8 space-y-7">
+
+            <!-- NOMBRE -->
+            <div>
+
+              <label
+                for="nombre"
+                class="mb-2 block text-sm
+                       font-semibold text-gray-800">
+                Nombre completo *
+              </label>
+
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                [(ngModel)]="perfil.nombre"
+                #nombreControl="ngModel"
+                required
+                minlength="2"
+                maxlength="100"
+                autocomplete="name"
+                placeholder="Escribe tu nombre completo"
+                class="w-full rounded-xl border-2
+                       border-gray-200 bg-white
+                       px-5 py-4 outline-none
+                       transition focus:border-[#087F9F]">
+
+              @if (
+                nombreControl.invalid &&
+                (nombreControl.touched || intentoGuardar)
+              ) {
+
+                <p class="mt-2 text-xs text-red-600">
+                  Ingresa tu nombre completo.
+                </p>
+
+              }
+
+            </div>
+
+            <!-- TELÉFONO -->
+            <div>
+
+              <label
+                for="telefono"
+                class="mb-2 block text-sm
+                       font-semibold text-gray-800">
+                Número de teléfono *
+              </label>
+
+              <input
+                id="telefono"
+                name="telefono"
+                type="tel"
+                [(ngModel)]="perfil.telefono"
+                #telefonoControl="ngModel"
+                required
+                pattern="[0-9]{10}"
+                minlength="10"
+                maxlength="10"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                placeholder="Ej. 3312345678"
+                class="w-full rounded-xl border-2
+                       border-gray-200 bg-white
+                       px-5 py-4 outline-none
+                       transition focus:border-[#087F9F]">
+
+              @if (
+                telefonoControl.invalid &&
+                (telefonoControl.touched || intentoGuardar)
+              ) {
+
+                <p class="mt-2 text-xs text-red-600">
+                  Ingresa un teléfono válido de 10 dígitos.
+                </p>
+
+              }
+
+            </div>
+
+            <!-- DIRECCIÓN -->
+            <div>
+
+              <label
+                for="direccion"
+                class="mb-2 block text-sm
+                       font-semibold text-gray-800">
+                Dirección *
+              </label>
+
+              <textarea
+                id="direccion"
+                name="direccion"
+                [(ngModel)]="perfil.direccion"
+                #direccionControl="ngModel"
+                required
+                minlength="5"
+                maxlength="250"
+                autocomplete="street-address"
+                rows="3"
+                placeholder="Calle, número, colonia y referencias"
+                class="w-full rounded-xl border-2
+                       border-gray-200 bg-white
+                       px-5 py-4 outline-none
+                       transition focus:border-[#087F9F]">
+              </textarea>
+
+              @if (
+                direccionControl.invalid &&
+                (direccionControl.touched || intentoGuardar)
+              ) {
+
+                <p class="mt-2 text-xs text-red-600">
+                  Ingresa tu dirección.
+                </p>
+
+              }
+
+            </div>
+
+            <!-- LUGAR -->
+            <div>
+
+              <label
+                for="lugar"
+                class="mb-2 block text-sm
+                       font-semibold text-gray-800">
+                Ciudad o municipio y estado *
+              </label>
+
+              <input
+                id="lugar"
+                name="lugar"
+                type="text"
+                [(ngModel)]="perfil.lugar"
+                #lugarControl="ngModel"
+                required
+                minlength="2"
+                maxlength="120"
+                placeholder="Ej. Tlaquepaque, Jalisco"
+                class="w-full rounded-xl border-2
+                       border-gray-200 bg-white
+                       px-5 py-4 outline-none
+                       transition focus:border-[#087F9F]">
+
+              @if (
+                lugarControl.invalid &&
+                (lugarControl.touched || intentoGuardar)
+              ) {
+
+                <p class="mt-2 text-xs text-red-600">
+                  Ingresa tu ciudad o municipio.
+                </p>
+
+              }
+
+            </div>
+
+            <!-- MENSAJES -->
+            @if (mensajeError) {
+
+              <div
+                role="alert"
+                class="rounded-xl border border-red-200
+                       bg-red-50 px-5 py-4
+                       text-sm text-red-700">
+
+                {{ mensajeError }}
+
+              </div>
+
+            }
+
+            @if (mensajeExito) {
+
+              <div
+                role="status"
+                class="rounded-xl border border-green-200
+                       bg-green-50 px-5 py-4
+                       text-sm text-green-700">
+
+                ✓ {{ mensajeExito }}
+
+              </div>
+
+            }
+
+            <!-- GUARDAR -->
+            <div class="border-t border-gray-100 pt-7">
+
+              <button
+                type="submit"
+                [disabled]="cargando"
+                class="w-full rounded-xl bg-[#087F9F]
+                       px-7 py-4 font-bold
+                       text-white transition
+                       hover:bg-[#065E79]
+                       disabled:cursor-not-allowed
+                       disabled:opacity-60
+                       sm:w-auto">
+
+                {{ cargando ? 'Procesando...' : 'Guardar cambios' }}
+
+              </button>
+
+              <p class="mt-4 text-xs
+                        leading-6 text-gray-500">
+                Tus datos personales y dirección se guardan
+                en tu cuenta. La fotografía se conserva
+                en este navegador.
+              </p>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

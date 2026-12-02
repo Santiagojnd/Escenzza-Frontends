@@ -1,0 +1,458 @@
+
+<div class="min-h-screen bg-[#F7F8FA]">
+
+  <!-- PORTADA -->
+  <section class="bg-escenzza-black px-6 py-20 text-white">
+
+    <div class="mx-auto max-w-7xl">
+
+      <span class="text-xs font-bold uppercase
+                   tracking-[0.3em] text-[#76D8EA]">
+        ESCENZZA MUEBLES
+      </span>
+
+      <h1 class="mt-5 max-w-3xl font-heading
+                 text-4xl font-bold leading-tight
+                 sm:text-5xl lg:text-6xl">
+        Servicios para hacer realidad tu proyecto
+      </h1>
+
+      <p class="mt-7 max-w-2xl leading-8 text-gray-300">
+        Te acompañamos en diferentes etapas
+        de tu proyecto de mobiliario:
+        desde la visualización del diseño
+        y la toma de medidas reales,
+        hasta la instalación y garantía.
+      </p>
+
+      <div class="mt-8 h-1 w-24 rounded-full
+                  bg-escenzza">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTRODUCCIÓN -->
+  <section class="px-6 py-20">
+
+    <div class="mx-auto max-w-7xl text-center">
+
+      <span class="text-xs font-bold uppercase
+                   tracking-[0.25em] text-escenzza-dark">
+        LO QUE HACEMOS
+      </span>
+
+      <h2 class="mt-4 font-heading text-3xl
+                 font-bold text-gray-900 sm:text-4xl">
+        Nuestros servicios
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-3xl leading-8
+                text-gray-600">
+        Queremos que cada cliente tenga una visión clara
+        de su proyecto y que los muebles se adapten
+        a las características reales de su espacio.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- LISTA DE SERVICIOS -->
+  <section class="px-6 pb-24">
+
+    <div class="mx-auto max-w-7xl space-y-12">
+
+      @for (servicio of servicios; track servicio.id) {
+
+        <article
+          class="grid overflow-hidden rounded-2xl
+                 border border-gray-100 bg-white
+                 shadow-sm lg:grid-cols-2">
+
+          <!-- IMAGEN DEL SERVICIO -->
+          <div class="relative bg-gray-100">
+
+            <img
+              [src]="servicio.imagen"
+              [alt]="servicio.nombre"
+              loading="lazy"
+              class="h-80 w-full object-cover
+                     lg:h-full lg:min-h-[480px]">
+
+            <div class="absolute bottom-4 left-4 right-4
+                        rounded-lg bg-black/65
+                        px-4 py-3 text-xs text-white">
+
+              {{ servicio.notaImagen }}
+
+            </div>
+
+          </div>
+
+          <!-- INFORMACIÓN -->
+          <div class="flex flex-col justify-center
+                      p-8 sm:p-12">
+
+            <span class="font-heading text-5xl
+                         font-extrabold text-[#DCEFF4]">
+              {{ servicio.numero }}
+            </span>
+
+            <span class="mt-4 text-xs font-bold
+                         uppercase tracking-widest
+                         text-escenzza-dark">
+
+              {{ servicio.subtitulo }}
+
+            </span>
+
+            <h3 class="mt-4 font-heading text-2xl
+                       font-bold leading-tight
+                       text-gray-900 sm:text-3xl">
+
+              {{ servicio.nombre }}
+
+            </h3>
+
+            <p class="mt-6 text-sm leading-8
+                      text-gray-600">
+
+              {{ servicio.descripcion }}
+
+            </p>
+
+            <!-- CARACTERÍSTICAS -->
+            <div class="mt-7">
+
+              <h4 class="font-semibold text-gray-900">
+                ¿Qué incluye?
+              </h4>
+
+              <ul class="mt-5 space-y-4">
+
+                @for (
+                  caracteristica of servicio.caracteristicas;
+                  track caracteristica
+                ) {
+
+                  <li class="flex items-start gap-3">
+
+                    <span class="font-bold
+                                 text-escenzza-dark">
+                      ✓
+                    </span>
+
+                    <span class="text-sm leading-6
+                                 text-gray-600">
+
+                      {{ caracteristica }}
+
+                    </span>
+
+                  </li>
+
+                }
+
+              </ul>
+
+            </div>
+
+            <!-- WHATSAPP -->
+            <a
+              [href]="consultarServicio(servicio.nombre)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-9 inline-flex w-fit
+                     items-center justify-center
+                     rounded-lg bg-[#087F9F]
+                     px-7 py-4 text-sm font-semibold
+                     text-white transition
+                     hover:bg-[#06647D]">
+
+              Solicitar información ↗
+
+            </a>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- PROCESO DE TRABAJO -->
+  <section class="bg-white px-6 py-20">
+
+    <div class="mx-auto max-w-7xl">
+
+      <div class="text-center">
+
+        <span class="text-xs font-bold uppercase
+                     tracking-widest text-escenzza-dark">
+          NUESTRO PROCESO
+        </span>
+
+        <h2 class="mt-5 font-heading text-3xl
+                   font-bold text-gray-900 sm:text-4xl">
+          De tu idea a tu espacio
+        </h2>
+
+        <p class="mx-auto mt-5 max-w-2xl
+                  leading-8 text-gray-600">
+          Cada proyecto tiene necesidades diferentes.
+          Estas son algunas de las etapas en las que
+          podemos ayudarte.
+        </p>
+
+      </div>
+
+      <div class="mt-14 grid gap-6
+                  sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- RENDER -->
+        <div class="rounded-2xl border
+                    border-gray-100 bg-[#F7F8FA]
+                    p-7">
+
+          <div class="flex h-14 w-14 items-center
+                      justify-center rounded-xl
+                      bg-[#DCEFF4] text-2xl">
+            🖥️
+          </div>
+
+          <span class="mt-6 block text-sm
+                       font-bold text-escenzza-dark">
+            PASO 01
+          </span>
+
+          <h3 class="mt-3 font-heading text-xl
+                     font-bold text-gray-900">
+            Render
+          </h3>
+
+          <p class="mt-4 text-sm leading-7 text-gray-600">
+            Visualizamos cómo podría quedar
+            tu mueble dentro del espacio.
+          </p>
+
+        </div>
+
+        <!-- MEDIDAS -->
+        <div class="rounded-2xl border
+                    border-gray-100 bg-[#F7F8FA]
+                    p-7">
+
+          <div class="flex h-14 w-14 items-center
+                      justify-center rounded-xl
+                      bg-[#DCEFF4] text-2xl">
+            📏
+          </div>
+
+          <span class="mt-6 block text-sm
+                       font-bold text-escenzza-dark">
+            PASO 02
+          </span>
+
+          <h3 class="mt-3 font-heading text-xl
+                     font-bold text-gray-900">
+            Medidas reales
+          </h3>
+
+          <p class="mt-4 text-sm leading-7 text-gray-600">
+            Revisamos las dimensiones del lugar
+            donde se colocará el mobiliario.
+          </p>
+
+        </div>
+
+        <!-- INSTALACIÓN -->
+        <div class="rounded-2xl border
+                    border-gray-100 bg-[#F7F8FA]
+                    p-7">
+
+          <div class="flex h-14 w-14 items-center
+                      justify-center rounded-xl
+                      bg-[#DCEFF4] text-2xl">
+            🛠️
+          </div>
+
+          <span class="mt-6 block text-sm
+                       font-bold text-escenzza-dark">
+            PASO 03
+          </span>
+
+          <h3 class="mt-3 font-heading text-xl
+                     font-bold text-gray-900">
+            Instalación
+          </h3>
+
+          <p class="mt-4 text-sm leading-7 text-gray-600">
+            Montamos y colocamos los muebles
+            según las condiciones del proyecto.
+          </p>
+
+        </div>
+
+        <!-- GARANTÍA -->
+        <div class="rounded-2xl border
+                    border-gray-100 bg-[#F7F8FA]
+                    p-7">
+
+          <div class="flex h-14 w-14 items-center
+                      justify-center rounded-xl
+                      bg-[#DCEFF4] text-2xl">
+            🛡️
+          </div>
+
+          <span class="mt-6 block text-sm
+                       font-bold text-escenzza-dark">
+            PASO 04
+          </span>
+
+          <h3 class="mt-3 font-heading text-xl
+                     font-bold text-gray-900">
+            Garantía
+          </h3>
+
+          <p class="mt-4 text-sm leading-7 text-gray-600">
+            Te informamos sobre la garantía
+            que corresponde a tu mobiliario.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COTIZACIONES -->
+  <section class="bg-[#EAF6F9] px-6 py-20">
+
+    <div class="mx-auto grid max-w-7xl
+                items-center gap-10 lg:grid-cols-2">
+
+      <div>
+
+        <span class="text-xs font-bold uppercase
+                     tracking-widest text-[#087F9F]">
+          TU PROYECTO
+        </span>
+
+        <h2 class="mt-5 font-heading text-3xl
+                   font-bold text-gray-900 sm:text-4xl">
+          ¿Ya tienes un diseño en mente?
+        </h2>
+
+        <p class="mt-6 leading-8 text-gray-600">
+          Si cuentas con un isométrico, medidas reales
+          y especificaciones de materiales, puedes
+          solicitar una cotización técnica.
+        </p>
+
+        <p class="mt-4 leading-8 text-gray-600">
+          Si todavía no tienes un diseño definido,
+          escríbenos para consultar las opciones
+          de visualización y desarrollo de tu proyecto.
+        </p>
+
+      </div>
+
+      <div class="rounded-2xl bg-white p-8 shadow-sm">
+
+        <h3 class="font-heading text-xl
+                   font-bold text-gray-900">
+          ¿Cómo quieres comenzar?
+        </h3>
+
+        <div class="mt-7 flex flex-col gap-4">
+
+          <a
+            routerLink="/cotizaciones"
+            class="flex items-center justify-center
+                   rounded-lg bg-[#087F9F]
+                   px-6 py-4 text-center
+                   font-semibold text-white
+                   transition hover:bg-[#06647D]">
+
+            Solicitar cotización técnica →
+
+          </a>
+
+          <a
+            [href]="consultarServicio('Render y visualización de muebles')"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center
+                   rounded-lg border
+                   border-[#087F9F] px-6 py-4
+                   text-center font-semibold
+                   text-[#087F9F] transition
+                   hover:bg-[#EAF6F9]">
+
+            Consultar un render por WhatsApp ↗
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACTO FINAL -->
+  <section class="bg-escenzza-black
+                  px-6 py-20 text-center text-white">
+
+    <div class="mx-auto max-w-3xl">
+
+      <span class="text-xs font-bold uppercase
+                   tracking-[0.25em] text-[#76D8EA]">
+        ESCENZZA MUEBLES
+      </span>
+
+      <h2 class="mt-5 font-heading text-3xl
+                 font-bold sm:text-4xl">
+        Hagamos realidad tu proyecto
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-xl
+                leading-8 text-gray-300">
+        Cuéntanos qué tipo de mobiliario necesitas
+        y en qué ubicación se encuentra tu proyecto.
+        Te orientaremos sobre los servicios disponibles.
+      </p>
+
+      <a
+        [href]="solicitarAsesoria()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-9 inline-flex rounded-lg
+               bg-[#087F9F] px-9 py-4
+               font-semibold text-white
+               transition hover:bg-[#06647D]">
+
+        Solicitar asesoría por WhatsApp ↗
+
+      </a>
+
+      <p class="mx-auto mt-6 max-w-xl
+                text-xs leading-6 text-gray-400">
+        La disponibilidad de visitas, instalaciones
+        y las condiciones de garantía se confirman
+        directamente con Escenzza Muebles.
+      </p>
+
+    </div>
+
+  </section>
+
+</div>

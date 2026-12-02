@@ -1,0 +1,549 @@
+
+<div class="min-h-screen bg-escenzza-light">
+
+  <!-- ENCABEZADO -->
+  <section
+    class="bg-escenzza-black px-6 py-20 text-white">
+
+    <div class="mx-auto max-w-7xl">
+
+      <span
+        class="text-xs font-bold uppercase
+               tracking-[0.3em] text-[#76D8EA]">
+        ESCENZZA MUEBLES
+      </span>
+
+      <h1
+        class="mt-5 font-heading text-4xl
+               font-bold sm:text-5xl lg:text-6xl">
+        Estamos para ayudarte
+      </h1>
+
+      <p
+        class="mt-6 max-w-2xl text-base
+               leading-8 text-gray-300">
+        ¿Tienes un proyecto de mobiliario en mente?
+        Contáctanos para solicitar información sobre
+        nuestros muebles, diseños personalizados,
+        cotizaciones y servicios.
+      </p>
+
+      <div
+        class="mt-8 h-1 w-24 rounded-full
+               bg-escenzza">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INFORMACIÓN DE CONTACTO -->
+  <section class="px-6 py-20 lg:px-8">
+
+    <div class="mx-auto max-w-7xl">
+
+      <div class="text-center">
+
+        <span
+          class="text-xs font-bold uppercase
+                 tracking-[0.25em] text-escenzza-dark">
+          CONTACTO
+        </span>
+
+        <h2
+          class="mt-4 font-heading text-3xl
+                 font-bold text-escenzza-black
+                 sm:text-4xl">
+          Nuestros datos de contacto
+        </h2>
+
+        <p
+          class="mx-auto mt-5 max-w-2xl
+                 leading-8 text-gray-600">
+          Puedes comunicarte directamente con
+          nosotros por teléfono, WhatsApp
+          o correo electrónico.
+        </p>
+
+      </div>
+
+      <!-- TARJETAS DE CONTACTO -->
+      <div class="mt-14 grid gap-6
+                  md:grid-cols-2 lg:grid-cols-4">
+
+        <!-- DIRECCIÓN -->
+        <article
+          class="flex flex-col rounded-2xl
+                 bg-white p-7 shadow-sm
+                 transition hover:shadow-lg">
+
+          <div
+            class="flex h-14 w-14 items-center
+                   justify-center rounded-xl
+                   bg-escenzza-ice">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#087F9F"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <path
+                d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z">
+              </path>
+
+              <circle cx="12" cy="10" r="2.5"></circle>
+
+            </svg>
+
+          </div>
+
+          <h3
+            class="mt-6 font-heading text-xl
+                   font-bold text-escenzza-black">
+            Nuestra ubicación
+          </h3>
+
+          <p
+            class="mt-4 flex-1 text-sm leading-7
+                   text-gray-600">
+            {{ direccion }}
+          </p>
+
+          <a
+            [href]="enlaceUbicacion"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 text-sm font-bold
+                   text-escenzza-dark hover:underline">
+            Ver en Google Maps ↗
+          </a>
+
+        </article>
+
+        <!-- TELÉFONO OFICINA -->
+        <article
+          class="flex flex-col rounded-2xl
+                 bg-white p-7 shadow-sm
+                 transition hover:shadow-lg">
+
+          <div
+            class="flex h-14 w-14 items-center
+                   justify-center rounded-xl
+                   bg-escenzza-ice">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#087F9F"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2
+                   19.79 19.79 0 0 1-8.63-3.07
+                   19.5 19.5 0 0 1-6-6
+                   19.79 19.79 0 0 1-3.07-8.67
+                   A2 2 0 0 1 4.11 2h3
+                   a2 2 0 0 1 2 1.72
+                   c.12.96.35 1.9.68 2.81
+                   a2 2 0 0 1-.45 2.11L8.09 9.91
+                   a16 16 0 0 0 6 6l1.27-1.27
+                   a2 2 0 0 1 2.11-.45
+                   c.91.33 1.85.56 2.81.68
+                   A2 2 0 0 1 22 16.92z">
+              </path>
+
+            </svg>
+
+          </div>
+
+          <h3
+            class="mt-6 font-heading text-xl
+                   font-bold text-escenzza-black">
+            Teléfono de oficina
+          </h3>
+
+          <p
+            class="mt-4 flex-1 text-lg
+                   font-semibold text-gray-800">
+            33 3606 3834
+          </p>
+
+          <a
+            [href]="enlaceTelefonoOficina"
+            class="mt-6 text-sm font-bold
+                   text-escenzza-dark hover:underline">
+            Llamar a la oficina ↗
+          </a>
+
+        </article>
+
+        <!-- CELULAR -->
+        <article
+          class="flex flex-col rounded-2xl
+                 bg-white p-7 shadow-sm
+                 transition hover:shadow-lg">
+
+          <div
+            class="flex h-14 w-14 items-center
+                   justify-center rounded-xl
+                   bg-escenzza-ice">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#087F9F"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <rect
+                x="5"
+                y="2"
+                width="14"
+                height="20"
+                rx="2">
+              </rect>
+
+              <path d="M12 18h.01"></path>
+
+            </svg>
+
+          </div>
+
+          <h3
+            class="mt-6 font-heading text-xl
+                   font-bold text-escenzza-black">
+            Celular y WhatsApp
+          </h3>
+
+          <p
+            class="mt-4 flex-1 text-lg
+                   font-semibold text-gray-800">
+            33 1622 9602
+          </p>
+
+          <div class="mt-6 flex flex-col gap-3">
+
+            <a
+              [href]="enlaceWhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-bold
+                     text-escenzza-dark hover:underline">
+              Enviar WhatsApp ↗
+            </a>
+
+            <a
+              [href]="enlaceCelular"
+              class="text-sm font-semibold
+                     text-gray-600 hover:underline">
+              Llamar al celular
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- CORREO -->
+        <article
+          class="flex flex-col rounded-2xl
+                 bg-white p-7 shadow-sm
+                 transition hover:shadow-lg">
+
+          <div
+            class="flex h-14 w-14 items-center
+                   justify-center rounded-xl
+                   bg-escenzza-ice">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#087F9F"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <rect
+                x="2"
+                y="4"
+                width="20"
+                height="16"
+                rx="2">
+              </rect>
+
+              <path d="m22 7-10 6L2 7"></path>
+
+            </svg>
+
+          </div>
+
+          <h3
+            class="mt-6 font-heading text-xl
+                   font-bold text-escenzza-black">
+            Correo electrónico
+          </h3>
+
+          <p
+            class="mt-4 flex-1 break-all
+                   text-sm leading-7 text-gray-600">
+            {{ correo }}
+          </p>
+
+          <a
+            [href]="enlaceCorreo"
+            class="mt-6 text-sm font-bold
+                   text-escenzza-dark hover:underline">
+            Enviar correo ↗
+          </a>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section class="bg-white px-6 py-20 lg:px-8">
+
+    <div class="mx-auto max-w-7xl">
+
+      <div class="grid items-center gap-10
+                  lg:grid-cols-2">
+
+        <!-- INFORMACIÓN -->
+        <div>
+
+          <span
+            class="text-xs font-bold uppercase
+                   tracking-[0.25em] text-escenzza-dark">
+            ENCUÉNTRANOS
+          </span>
+
+          <h2
+            class="mt-5 font-heading text-3xl
+                   font-bold text-escenzza-black
+                   sm:text-4xl">
+            Nuestra ubicación en Tlaquepaque
+          </h2>
+
+          <p
+            class="mt-6 leading-8 text-gray-600">
+            Nos encontramos en Tlaquepaque, Jalisco.
+            Si necesitas información sobre nuestros
+            muebles o servicios, puedes comunicarte
+            con nosotros antes de acudir.
+          </p>
+
+          <div
+            class="mt-8 rounded-xl
+                   bg-escenzza-light p-6">
+
+            <h3
+              class="font-semibold text-escenzza-black">
+              Dirección
+            </h3>
+
+            <p class="mt-3 leading-7 text-gray-600">
+              {{ direccion }}
+            </p>
+
+          </div>
+
+          <a
+            [href]="enlaceUbicacion"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 inline-flex items-center
+                   justify-center rounded-lg
+                   bg-escenzza-dark px-8 py-4
+                   text-sm font-semibold
+                   text-white transition
+                   hover:bg-escenzza-black">
+
+            Cómo llegar con Google Maps ↗
+
+          </a>
+
+        </div>
+
+        <!-- MAPA -->
+        <div
+          class="overflow-hidden rounded-2xl
+                 border border-gray-100
+                 bg-gray-100 shadow-lg">
+
+          <iframe
+            title="Mapa de ubicación de Escenzza Muebles en Tlaquepaque"
+            src="https://www.google.com/maps?q=Privada%20Panama%20985B%2C%20Tlaquepaque%2C%20Jalisco%2C%20Mexico&output=embed"
+            width="100%"
+            height="430"
+            style="border: 0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COTIZACIONES -->
+  <section class="bg-escenzza-light px-6 py-20 lg:px-8">
+
+    <div
+      class="mx-auto grid max-w-7xl
+             items-center gap-10 lg:grid-cols-2">
+
+      <div>
+
+        <span
+          class="text-xs font-bold uppercase
+                 tracking-widest text-escenzza-dark">
+          HABLEMOS DE TU PROYECTO
+        </span>
+
+        <h2
+          class="mt-5 font-heading text-3xl
+                 font-bold text-escenzza-black
+                 sm:text-4xl">
+          ¿Necesitas un mueble personalizado?
+        </h2>
+
+        <p
+          class="mt-6 leading-8 text-gray-600">
+          Podemos orientarte sobre nuestros
+          muebles, renders, toma de medidas
+          reales en sitio, instalación y garantía.
+        </p>
+
+        <p
+          class="mt-4 leading-8 text-gray-600">
+          Si ya cuentas con un isométrico,
+          dimensiones reales y especificaciones
+          de materiales, puedes solicitar
+          una cotización técnica.
+        </p>
+
+      </div>
+
+      <div
+        class="rounded-2xl bg-white p-8
+               shadow-sm sm:p-10">
+
+        <h3
+          class="font-heading text-xl
+                 font-bold text-escenzza-black">
+          Solicita información
+        </h3>
+
+        <p
+          class="mt-4 text-sm leading-7 text-gray-600">
+          Elige cómo prefieres comenzar
+          tu proyecto con nosotros.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-4">
+
+          <a
+            routerLink="/cotizaciones"
+            class="flex items-center justify-center
+                   rounded-lg bg-escenzza-dark
+                   px-6 py-4 text-center
+                   font-semibold text-white
+                   transition hover:bg-escenzza-black">
+
+            Solicitar cotización técnica →
+
+          </a>
+
+          <a
+            [href]="enlaceCotizacion"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center
+                   rounded-lg border
+                   border-escenzza-dark
+                   px-6 py-4 text-center
+                   font-semibold text-escenzza-dark
+                   transition hover:bg-escenzza-ice">
+
+            Consultar por WhatsApp ↗
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACTO FINAL -->
+  <section
+    class="bg-escenzza-black
+           px-6 py-20 text-center text-white">
+
+    <div class="mx-auto max-w-3xl">
+
+      <span
+        class="text-xs font-bold uppercase
+               tracking-[0.25em] text-[#76D8EA]">
+        ESCENZZA MUEBLES
+      </span>
+
+      <h2
+        class="mt-5 font-heading text-3xl
+               font-bold sm:text-4xl">
+        Estamos a un mensaje de tu próximo proyecto
+      </h2>
+
+      <p
+        class="mx-auto mt-6 max-w-xl
+               leading-8 text-gray-300">
+        Escríbenos y cuéntanos qué tipo
+        de mobiliario necesitas para tu hogar,
+        oficina o negocio.
+      </p>
+
+      <a
+        [href]="enlaceWhatsApp"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-9 inline-flex rounded-lg
+               bg-[#087F9F] px-9 py-4
+               font-semibold text-white
+               transition hover:bg-[#06647D]">
+
+        Contactar por WhatsApp ↗
+
+      </a>
+
+    </div>
+
+  </section>
+
+</div>

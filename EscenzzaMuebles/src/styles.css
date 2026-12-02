@@ -1,0 +1,25 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-escenzza: #1599B8;
+  --color-escenzza-dark: #117C96;
+  --color-escenzza-black: #111111;
+  --color-escenzza-gray: #42464A;
+  --color-escenzza-light: #F7F8F9;
+  --color-escenzza-ice: #DCEFF4;
+
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: #ffffff;
+  color: #111111;
+}

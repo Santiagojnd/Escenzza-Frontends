@@ -1,0 +1,304 @@
+<div class="space-y-6 font-sans">
+  
+  <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-sm font-black text-slate-800 uppercase tracking-wide">DIRECTORIO DE CLIENTES</h2>
+        <p class="text-[11px] font-bold text-slate-400 tracking-wider mt-0.5">CONTACTOS Y DIRECCIONES DE ENTREGA</p>
+      </div>
+      
+      <button 
+        (click)="abrirModalNuevo()" 
+        class="bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-base font-bold">+</span> ANOTAR NUEVO CLIENTE
+      </button>
+    </div>
+
+    <!-- Buscador de clientes -->
+    <div class="relative pt-2 border-t border-slate-100">
+      <span class="absolute inset-y-0 left-0 top-2 flex items-center pl-3.5 pointer-events-none text-slate-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </span>
+      <input
+        type="text"
+        [(ngModel)]="terminoBusqueda"
+        placeholder="Buscar cliente por nombre, teléfono, correo, ciudad o dirección..."
+        class="w-full py-2.5 pl-10 pr-9 bg-slate-50 text-slate-700 text-xs rounded-xl border border-slate-200 focus:outline-none focus:bg-white focus:border-[#00a8cc] focus:ring-1 focus:ring-[#00a8cc] placeholder-slate-400 transition-all"
+      />
+      <button
+        *ngIf="terminoBusqueda"
+        type="button"
+        (click)="terminoBusqueda = ''"
+        class="absolute inset-y-0 right-0 top-2 flex items-center pr-3 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
+      >
+        Limpiar
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="clientesFiltrados.length === 0" class="bg-white rounded-2xl p-10 text-center border border-slate-200/70 shadow-sm">
+    <p class="text-sm font-bold text-slate-600">
+      {{ terminoBusqueda ? 'No se encontraron clientes con "' + terminoBusqueda + '"' : 'Aún no hay clientes registrados' }}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div *ngFor="let cliente of clientesFiltrados" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/70 flex flex-col justify-between relative group hover:border-[#00a8cc]/50 transition-all">
+      
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-800 tracking-wide">{{ cliente.nombre }}</h3>
+            <div class="flex flex-wrap items-center gap-3 mt-1">
+              <span class="text-xs font-bold text-rose-500">
+                Tel: {{ cliente.telefono }}
+              </span>
+              <span *ngIf="cliente.correo" class="text-xs font-semibold text-slate-500">
+                Correo: {{ cliente.correo }}
+              </span>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-1.5">
+            <span *ngIf="cliente.principal" class="px-2.5 py-1 text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200/60 rounded-full">
+              Dir. Principal
+            </span>
+
+            <button 
+              (click)="abrirModalEditar(cliente)" 
+              class="bg-slate-100 hover:bg-[#00a8cc] hover:text-white text-slate-700 px-2.5 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer">
+              Editar
+            </button>
+            
+            <button 
+              (click)="eliminarCliente(cliente)" 
+              class="bg-slate-100 hover:bg-rose-500 hover:text-white text-slate-700 px-2.5 py-1 rounded-lg transition-all text-[11px] font-bold cursor-pointer">
+              Eliminar
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3 mt-3">
+          <p *ngIf="cliente.destinatario">
+            <strong>Recibe:</strong> {{ cliente.destinatario }}
+          </p>
+          <p *ngIf="cliente.calle_numero || cliente.colonia || cliente.ciudad">
+            <strong>Dirección:</strong> {{ cliente.calle_numero }}<span *ngIf="cliente.colonia">, {{ cliente.colonia }}</span><span *ngIf="cliente.ciudad">, {{ cliente.ciudad }}</span><span *ngIf="cliente.estado">, {{ cliente.estado }}</span>
+          </p>
+          <p *ngIf="cliente.codigo_postal">
+            <strong>Código Postal:</strong> {{ cliente.codigo_postal }}
+          </p>
+          <p *ngIf="cliente.referencias" class="mt-2 italic text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+            <strong>Referencias:</strong> {{ cliente.referencias }}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL PROFESIONAL: ANOTAR / EDITAR CLIENTE                -->
+<!-- ========================================================= -->
+<div 
+  *ngIf="mostrarModal" 
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+>
+  <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl border border-slate-100 font-sans max-h-[90vh] flex flex-col overflow-hidden">
+    
+    <!-- Cabecera oscura profesional -->
+    <div class="px-6 py-5 bg-[#2b3238] text-white border-b-4 border-[#1fb5c4] flex items-center justify-between">
+      <div>
+        <span class="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-[#1fb5c4]/20 text-[#1fb5c4] border border-[#1fb5c4]/40">
+          Registro de Cliente
+        </span>
+        <h3 class="text-lg font-extrabold tracking-wide mt-1">
+          {{ modoEdicion ? 'Editar Datos del Cliente' : 'Anotar Nuevo Cliente' }}
+        </h3>
+      </div>
+
+      <button
+        type="button"
+        (click)="cerrarModal()"
+        class="px-3 py-1 rounded-lg bg-white/10 hover:bg-rose-500 text-white text-xs font-bold transition-all cursor-pointer"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <!-- Cuerpo con Scroll -->
+    <div class="p-6 overflow-y-auto space-y-5">
+
+      <!-- BLOQUE 1: DATOS DE CONTACTO -->
+      <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+        <h4 class="text-xs font-black text-slate-700 uppercase tracking-wider">
+          Datos de Contacto
+        </h4>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre Completo o Empresa *</label>
+          <input 
+            type="text" 
+            [(ngModel)]="nuevoCliente.nombre" 
+            placeholder="Ej. Sofía Mendoza Ramírez / Hotel Boutique Casa Sol" 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Teléfono / WhatsApp *</label>
+            <input 
+              type="text" 
+              [(ngModel)]="nuevoCliente.telefono" 
+              placeholder="Ej. 33 1845 9021" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Correo Electrónico</label>
+            <input 
+              type="email" 
+              [(ngModel)]="nuevoCliente.correo" 
+              placeholder="Ej. cliente@correo.com" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 2: DIRECCIÓN Y LOGÍSTICA DE ENTREGA -->
+      <div class="bg-cyan-50/40 border border-cyan-200/70 rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider">
+            Dirección y Logística de Entrega
+          </h4>
+
+          <button
+            type="button"
+            (click)="copiarNombreADestinatario()"
+            class="px-2.5 py-1 rounded-lg bg-white border border-cyan-200 hover:bg-[#00a8cc] hover:text-white hover:border-[#00a8cc] text-[#00a8cc] text-[10px] font-bold transition-all cursor-pointer"
+          >
+            Usar nombre del cliente
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Nombre del Destinatario (Quien recibe el mueble)</label>
+          <input 
+            type="text" 
+            [(ngModel)]="nuevoCliente.destinatario" 
+            placeholder="Ej. Sofía Mendoza o encargado de recepción" 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Calle y Número (Exterior / Interior)</label>
+            <input 
+              type="text" 
+              [(ngModel)]="nuevoCliente.calle_numero" 
+              placeholder="Ej. Av. Providencia 2450, Int. 4" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Colonia / Fraccionamiento</label>
+            <input 
+              type="text" 
+              [(ngModel)]="nuevoCliente.colonia" 
+              placeholder="Ej. Providencia" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Ciudad / Municipio</label>
+            <input 
+              type="text" 
+              list="cli-ciudades"
+              [(ngModel)]="nuevoCliente.ciudad" 
+              placeholder="Ej. Guadalajara" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+            <datalist id="cli-ciudades">
+              <option *ngFor="let ciudad of ciudadesSugeridas" [value]="ciudad"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Estado</label>
+            <input 
+              type="text" 
+              list="cli-estados"
+              [(ngModel)]="nuevoCliente.estado" 
+              placeholder="Ej. Jalisco" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+            <datalist id="cli-estados">
+              <option *ngFor="let est of estadosSugeridos" [value]="est"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Código Postal</label>
+            <input 
+              type="text" 
+              maxlength="10"
+              [(ngModel)]="nuevoCliente.codigo_postal" 
+              placeholder="Ej. 44630" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">
+            Referencias de Acceso y Maniobra (Entre calles, color de fachada, coto, piso, elevador...)
+          </label>
+          <textarea 
+            [(ngModel)]="nuevoCliente.referencias" 
+            placeholder="Ej. Entre calle Rubén Darío y Terranova, portón negro, departamento en 3er piso con elevador de carga..." 
+            rows="2"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white placeholder-slate-400 focus:outline-none focus:border-[#00a8cc] resize-none"
+          ></textarea>
+        </div>
+
+        <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer hover:border-[#00a8cc] transition-colors">
+          <input type="checkbox" [(ngModel)]="nuevoCliente.principal" class="w-4 h-4 accent-[#00a8cc] rounded border-slate-300">
+          <span>Establecer como dirección principal de entrega</span>
+        </label>
+      </div>
+
+    </div>
+
+    <!-- Pie del Modal -->
+    <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+      <button 
+        type="button"
+        (click)="cerrarModal()" 
+        class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all cursor-pointer"
+      >
+        Cancelar
+      </button>
+
+      <button 
+        type="button"
+        (click)="guardarCliente()" 
+        class="px-6 py-2.5 rounded-xl bg-[#00a8cc] hover:bg-[#0092b3] text-white font-bold text-xs transition-all shadow-md cursor-pointer"
+      >
+        {{ modoEdicion ? 'Guardar Cambios' : 'Registrar Cliente' }}
+      </button>
+    </div>
+
+  </div>
+</div>

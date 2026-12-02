@@ -1,0 +1,236 @@
+
+<div
+  class="relative flex min-h-[calc(100vh-180px)]
+         items-center justify-center
+         overflow-hidden px-4 py-12 sm:px-6">
+
+  <!-- IMAGEN DE FONDO -->
+  <div
+    class="absolute inset-0 bg-cover
+           bg-center bg-no-repeat"
+    style="background-image:
+      url('/imagenes/proyectos/recepcion-marmol-madera.jpeg');">
+  </div>
+
+  <!-- CAPA OSCURA SOBRE LA IMAGEN -->
+  <div
+    class="absolute inset-0 bg-[#061923]/65">
+  </div>
+
+  <!-- FORMULARIO CENTRADO -->
+  <div
+    class="relative z-10 w-full max-w-[480px]
+           rounded-3xl border border-white/40
+           bg-white/95 p-7 shadow-2xl
+           backdrop-blur-md sm:p-11">
+
+    <!-- ENCABEZADO -->
+    <div class="text-center">
+
+      <p
+        class="text-xs font-bold uppercase
+               tracking-[0.25em] text-[#087F9F]">
+        ESCENZZA MUEBLES
+      </p>
+
+      <h1
+        class="mt-5 font-heading text-3xl
+               font-extrabold text-[#09234A]
+               sm:text-4xl">
+        Inicia sesión
+      </h1>
+
+      <p class="mt-4 text-sm leading-7 text-gray-600">
+        Ingresa tu información para continuar
+      </p>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <form
+      #formLogin="ngForm"
+      (ngSubmit)="iniciarSesion(formLogin)"
+      novalidate
+      class="mt-9 space-y-6">
+
+      <!-- CORREO ELECTRÓNICO -->
+      <div>
+
+        <label
+          for="correo"
+          class="mb-2 block text-sm font-semibold
+                 text-[#09234A]">
+          Correo electrónico
+        </label>
+
+        <input
+          id="correo"
+          name="correo"
+          type="email"
+          [(ngModel)]="correo"
+          #correoControl="ngModel"
+          required
+          email
+          maxlength="254"
+          autocomplete="email"
+          placeholder="Escribe tu correo electrónico"
+          class="w-full rounded-xl border-2
+                 border-gray-200 bg-white
+                 px-5 py-4 text-sm text-gray-800
+                 outline-none transition
+                 placeholder:text-gray-400
+                 focus:border-[#087F9F]">
+
+        @if (
+          correoControl.invalid &&
+          (correoControl.touched || formularioEnviado)
+        ) {
+          <p class="mt-2 text-xs text-red-600">
+            Ingresa un correo electrónico válido.
+          </p>
+        }
+
+      </div>
+
+      <!-- CONTRASEÑA -->
+      <div>
+
+        <label
+          for="contrasena"
+          class="mb-2 block text-sm font-semibold
+                 text-[#09234A]">
+          Contraseña
+        </label>
+
+        <div class="relative">
+
+          <input
+            id="contrasena"
+            name="contrasena"
+            [type]="mostrarContrasena ? 'text' : 'password'"
+            [(ngModel)]="contrasena"
+            #contrasenaControl="ngModel"
+            required
+            autocomplete="current-password"
+            placeholder="Escribe tu contraseña"
+            class="w-full rounded-xl border-2
+                   border-gray-200 bg-white
+                   px-5 py-4 pr-24 text-sm
+                   text-gray-800 outline-none
+                   placeholder:text-gray-400
+                   focus:border-[#087F9F]">
+
+          <!-- VER CONTRASEÑA -->
+          <button
+            type="button"
+            (click)="cambiarVisibilidad()"
+            class="absolute right-4 top-1/2
+                   -translate-y-1/2
+                   text-xs font-bold
+                   text-[#087F9F] hover:underline">
+
+            {{ mostrarContrasena ? 'Ocultar' : 'Mostrar' }}
+
+          </button>
+
+        </div>
+
+        @if (
+          contrasenaControl.invalid &&
+          (contrasenaControl.touched || formularioEnviado)
+        ) {
+          <p class="mt-2 text-xs text-red-600">
+            Ingresa tu contraseña.
+          </p>
+        }
+
+      </div>
+
+      <!-- MENSAJE DE ERROR -->
+      @if (mensajeError) {
+
+        <div
+          role="alert"
+          class="rounded-xl border border-red-200
+                 bg-red-50 px-4 py-3
+                 text-sm text-red-700">
+          {{ mensajeError }}
+        </div>
+
+      }
+
+      <!-- BOTÓN INICIAR SESIÓN -->
+      <button
+        type="submit"
+        [disabled]="formLogin.invalid || enviando"
+        class="w-full rounded-full
+               bg-[#087F9F] px-6 py-4
+               text-base font-bold text-white
+               transition hover:bg-[#065E79]
+               disabled:cursor-not-allowed
+               disabled:bg-gray-300
+               disabled:text-gray-500">
+
+        {{ enviando ? 'Verificando...' : 'Iniciar sesión' }}
+
+      </button>
+
+    </form>
+
+    <!-- REGISTRO -->
+    <p class="mt-8 text-center text-sm text-gray-700">
+
+      ¿No tienes una cuenta?
+
+      
+<a
+  routerLink="/registro"
+  class="font-bold text-[#087F9F] hover:underline">
+  Regístrate
+</a>
+
+
+    </p>
+
+    <!-- SEPARADOR -->
+    <div class="my-8 flex items-center gap-4">
+
+      <div class="h-px flex-1 bg-gray-200"></div>
+
+      <span class="text-sm text-gray-500">
+        O
+      </span>
+
+      <div class="h-px flex-1 bg-gray-200"></div>
+
+    </div>
+
+    <!-- CONTINUAR COMO INVITADO -->
+    <a
+      routerLink="/catalogo"
+      class="flex w-full items-center
+             justify-center rounded-full
+             border-2 border-gray-200
+             bg-white px-6 py-4
+             text-sm font-bold text-[#09234A]
+             transition hover:border-[#087F9F]
+             hover:bg-cyan-50">
+
+      Continuar sin iniciar sesión
+
+    </a>
+
+    <!-- REGRESAR -->
+    <a
+      routerLink="/"
+      class="mt-6 block text-center text-sm
+             font-semibold text-[#087F9F]
+             hover:underline">
+
+      ← Regresar al inicio
+
+    </a>
+
+  </div>
+
+</div>

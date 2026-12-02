@@ -1,0 +1,335 @@
+
+<div class="min-h-screen bg-escenzza-light">
+
+  <!-- ENCABEZADO -->
+  <section class="bg-escenzza-black px-6 py-16 text-white">
+
+    <div class="mx-auto max-w-7xl">
+
+      <p class="text-xs font-bold uppercase
+                tracking-[0.25em] text-[#76D8EA]">
+        Escenzza Muebles
+      </p>
+
+      <h1 class="mt-4 font-heading text-4xl font-bold
+                 sm:text-5xl">
+        Mi carrito
+      </h1>
+
+      <p class="mt-5 max-w-2xl leading-7 text-gray-300">
+        Revisa los muebles seleccionados y envía
+        tu pedido directamente por WhatsApp.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="px-6 py-16 lg:px-8">
+
+    <div class="mx-auto max-w-7xl">
+
+      @if (carrito.productos().length > 0) {
+
+        <div class="grid gap-10 lg:grid-cols-3">
+
+          <!-- PRODUCTOS DEL CARRITO -->
+          <div class="lg:col-span-2">
+
+            <div class="mb-7 flex flex-wrap
+                        items-center justify-between gap-4">
+
+              <h2 class="font-heading text-2xl font-bold
+                         text-escenzza-black">
+                Productos seleccionados
+              </h2>
+
+              <button
+                type="button"
+                (click)="carrito.vaciarCarrito()"
+                class="text-sm font-semibold text-red-600
+                       hover:underline">
+                Vaciar carrito
+              </button>
+
+            </div>
+
+            <div class="space-y-5">
+
+              @for (producto of carrito.productos();
+                    track producto.id) {
+
+                <article
+                  class="flex flex-col gap-6 rounded-2xl
+                         bg-white p-6 shadow-sm sm:flex-row">
+
+                  <!-- FOTOGRAFÍA -->
+                  <div
+                    class="flex h-48 w-full shrink-0 items-center
+                           justify-center overflow-hidden
+                           rounded-xl bg-gray-50 sm:h-40 sm:w-40">
+
+                    <img
+                      [src]="producto.imagen"
+                      [alt]="producto.nombre"
+                      class="h-full w-full object-contain p-3">
+
+                  </div>
+
+                  <!-- INFORMACIÓN -->
+                  <div class="flex flex-1 flex-col
+                              justify-between gap-5">
+
+                    <div>
+
+                      <h3
+                        class="font-heading text-xl font-bold
+                               text-escenzza-black">
+                        {{ producto.nombre }}
+                      </h3>
+
+                      <p class="mt-3 text-sm font-semibold
+                                text-escenzza-dark">
+                        Precio bajo cotización
+                      </p>
+
+                    </div>
+
+                    <div class="flex flex-wrap
+                                items-center justify-between gap-4">
+
+                      <!-- MODIFICAR CANTIDAD -->
+                      <div
+                        class="inline-flex items-center
+                               overflow-hidden rounded-lg
+                               border border-gray-200">
+
+                        <button
+                          type="button"
+                          (click)="carrito.disminuirCantidad(producto.id)"
+                          [disabled]="producto.cantidad <= 1"
+                          [attr.aria-label]="'Disminuir cantidad de ' + producto.nombre"
+                          class="px-4 py-3 font-bold
+                                 hover:bg-escenzza-ice
+                                 disabled:opacity-40">
+                          −
+                        </button>
+
+                        <span class="min-w-12 text-center
+                                     font-semibold">
+                          {{ producto.cantidad }}
+                        </span>
+
+                        <button
+                          type="button"
+                          (click)="carrito.aumentarCantidad(producto.id)"
+                          [attr.aria-label]="'Aumentar cantidad de ' + producto.nombre"
+                          class="px-4 py-3 font-bold
+                                 hover:bg-escenzza-ice">
+                          +
+                        </button>
+
+                      </div>
+
+                      <!-- ELIMINAR -->
+                      <button
+                        type="button"
+                        (click)="carrito.eliminarProducto(producto.id)"
+                        class="text-sm font-semibold
+                               text-red-600 hover:underline">
+                        Eliminar
+                      </button>
+
+                    </div>
+
+                  </div>
+
+                </article>
+
+              }
+
+            </div>
+
+            <a
+              routerLink="/catalogo"
+              class="mt-8 inline-flex items-center
+                     gap-2 text-sm font-semibold
+                     text-escenzza-dark hover:underline">
+              ← Seguir agregando muebles
+            </a>
+
+          </div>
+
+          <!-- RESUMEN DEL PEDIDO -->
+          <aside>
+
+            <div class="rounded-2xl bg-white p-7
+                        shadow-sm lg:sticky lg:top-24">
+
+              <h2 class="font-heading text-2xl
+                         font-bold text-escenzza-black">
+                Resumen del pedido
+              </h2>
+
+              <div class="mt-7 flex justify-between
+                          border-b border-gray-100 pb-5
+                          text-sm">
+
+                <span class="text-gray-500">
+                  Tipos de muebles
+                </span>
+
+                <strong>
+                  {{ carrito.productos().length }}
+                </strong>
+
+              </div>
+
+              <div class="mt-5 flex justify-between
+                          border-b border-gray-100 pb-5
+                          text-sm">
+
+                <span class="text-gray-500">
+                  Total de piezas
+                </span>
+
+                <strong class="text-escenzza-dark">
+                  {{ carrito.totalProductos() }}
+                </strong>
+
+              </div>
+
+              <p class="mt-6 text-sm leading-7 text-gray-500">
+                El precio final será proporcionado
+                por Escenzza Muebles al revisar
+                tu solicitud.
+              </p>
+
+              <!-- NOMBRE DEL CLIENTE -->
+              <div class="mt-7">
+
+                <label
+                  for="nombreCliente"
+                  class="mb-2 block text-sm font-semibold
+                         text-escenzza-black">
+                  Tu nombre *
+                </label>
+
+                <input
+                  id="nombreCliente"
+                  name="nombreCliente"
+                  type="text"
+                  [(ngModel)]="nombreCliente"
+                  maxlength="100"
+                  placeholder="Escribe tu nombre"
+                  class="w-full rounded-lg border
+                         border-gray-200 px-4 py-3
+                         outline-none focus:border-escenzza-dark">
+
+              </div>
+
+              <!-- OBSERVACIONES -->
+              <div class="mt-6">
+
+                <label
+                  for="observaciones"
+                  class="mb-2 block text-sm font-semibold
+                         text-escenzza-black">
+                  Observaciones
+                </label>
+
+                <textarea
+                  id="observaciones"
+                  name="observaciones"
+                  [(ngModel)]="observaciones"
+                  maxlength="1000"
+                  rows="4"
+                  placeholder="Medidas, colores, acabados o instrucciones..."
+                  class="w-full resize-none rounded-lg
+                         border border-gray-200 px-4 py-3
+                         outline-none focus:border-escenzza-dark">
+                </textarea>
+
+              </div>
+
+              <!-- BOTÓN WHATSAPP -->
+              @if (pedidoValido) {
+
+                <a
+                  [href]="enlaceWhatsApp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-8 inline-flex w-full
+                         items-center justify-center
+                         rounded-lg bg-escenzza-dark
+                         px-6 py-4 text-center
+                         text-sm font-semibold text-white
+                         transition hover:bg-escenzza-black">
+                  Enviar pedido por WhatsApp ↗
+                </a>
+
+              } @else {
+
+                <button
+                  type="button"
+                  disabled
+                  class="mt-8 w-full cursor-not-allowed
+                         rounded-lg bg-gray-300 px-6 py-4
+                         text-sm font-semibold text-gray-600">
+                  Enviar pedido por WhatsApp
+                </button>
+
+                <p class="mt-3 text-xs text-gray-500">
+                  Escribe tu nombre para continuar.
+                </p>
+
+              }
+
+              <p class="mt-5 text-xs leading-6 text-gray-500">
+                Se abrirá WhatsApp con tu pedido preparado.
+                Tú decides si deseas enviar el mensaje.
+              </p>
+
+            </div>
+
+          </aside>
+
+        </div>
+
+      } @else {
+
+        <!-- CARRITO VACÍO -->
+        <div class="mx-auto max-w-xl rounded-2xl
+                    bg-white px-8 py-20 text-center
+                    shadow-sm">
+
+          <div class="text-6xl">🛒</div>
+
+          <h2 class="mt-7 font-heading text-3xl
+                     font-bold text-escenzza-black">
+            Tu carrito está vacío
+          </h2>
+
+          <p class="mt-5 leading-7 text-gray-500">
+            Explora nuestro catálogo y selecciona
+            los muebles que quieres solicitar.
+          </p>
+
+          <a
+            routerLink="/catalogo"
+            class="mt-9 inline-flex rounded-lg
+                   bg-escenzza-dark px-8 py-4
+                   font-semibold text-white
+                   transition hover:bg-escenzza-black">
+            Explorar catálogo
+          </a>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>
