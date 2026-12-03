@@ -1,108 +1,191 @@
-
 <div class="w-full overflow-hidden bg-white">
 
   <!-- ================================== -->
-  <!-- PORTADA PRINCIPAL -->
+  <!-- PORTADA PRINCIPAL (CARRUSEL 2 SLIDES) -->
   <!-- ================================== -->
 
-  <section class="relative min-h-[630px]
-                  overflow-hidden bg-[#111111]
-                  lg:min-h-[720px]">
+  <section
+    class="group relative min-h-[630px]
+           overflow-hidden bg-[#111111]
+           lg:min-h-[720px]">
 
-    <!-- Imagen real -->
-    <img
-      [src]="portada.imagen"
-      alt="Proyecto de mobiliario de Escenzza Muebles"
-      class="absolute inset-0 h-full w-full
-             object-cover object-center">
+    @for (slide of slidesPortada; track slide.src; let i = $index) {
 
-    <!-- Oscurecimiento -->
-    <div class="absolute inset-0
-                bg-gradient-to-r
-                from-black/90 via-black/65
-                to-black/20">
-    </div>
+      <div
+        [class.opacity-100]="slideActual === i"
+        [class.z-10]="slideActual === i"
+        [class.opacity-0]="slideActual !== i"
+        [class.pointer-events-none]="slideActual !== i"
+        class="absolute inset-0 transition-opacity duration-700 ease-in-out">
 
-    <!-- Contenido -->
-    <div class="relative z-10 mx-auto flex
-                min-h-[630px] max-w-7xl
-                items-center px-6 py-20
-                lg:min-h-[720px] lg:px-8">
+        <!-- FONDO: IMAGEN O VIDEO -->
+        @if (slide.tipo === 'imagen') {
+          <img
+            [src]="slide.src"
+            alt="Proyecto de mobiliario de Escenzza Muebles"
+            class="absolute inset-0 h-full w-full
+                   object-cover object-center">
+        } @else {
+          <video
+            [src]="slide.src"
+            autoplay
+            muted
+            loop
+            playsinline
+            class="absolute inset-0 h-full w-full
+                   object-cover object-center">
+          </video>
+        }
 
-      <div class="max-w-3xl">
-
-        <div class="mb-7 flex items-center gap-3">
-          <span class="h-[2px] w-12 bg-escenzza"></span>
-
-          <span class="text-xs font-bold uppercase
-                       tracking-[0.3em] text-[#76D8EA]">
-            Escenzza Muebles
-          </span>
+        <!-- OSCURECIMIENTO -->
+        <div
+          class="absolute inset-0
+                 bg-gradient-to-r
+                 from-black/90 via-black/65
+                 to-black/20">
         </div>
 
-<h1 class="font-heading text-4xl
-                   font-bold leading-[1.15]
-                   text-white sm:text-5xl
-                   lg:text-6xl xl:text-7xl">
+        <!-- CONTENIDO -->
+        <div
+          class="relative z-10 mx-auto flex
+                 min-h-[630px] max-w-7xl
+                 items-center px-6 py-20
+                 lg:min-h-[720px] lg:px-8">
 
-          Un mismo
+          <div class="max-w-3xl">
 
-          <span class="block text-[#76D8EA]">
-            aliado
-          </span>
+            <div class="mb-7 flex items-center gap-3">
+              <span class="h-[2px] w-12 bg-escenzza"></span>
 
-          para todos tus espacios.
+              <span
+                class="text-xs font-bold uppercase
+                       tracking-[0.3em] text-[#76D8EA]">
+                {{ slide.subtitulo }}
+              </span>
+            </div>
 
-        </h1>
+            <h1
+              class="font-heading text-4xl
+                     font-bold leading-[1.15]
+                     text-white sm:text-5xl
+                     lg:text-6xl xl:text-7xl">
 
-        <p class="mt-8 max-w-xl text-base
-                  leading-8 text-gray-200
-                  sm:text-lg">
+              {{ slide.tituloLinea1 }}
 
-          {{ portada.descripcion }}
+              <span class="block text-[#76D8EA]">
+                {{ slide.tituloDestacado }}
+              </span>
 
-        </p>
+              {{ slide.tituloLinea2 }}
 
-        <div class="mt-10 flex flex-wrap gap-4">
+            </h1>
 
-          <a href="#productos"
-             class="inline-flex items-center
-                    justify-center rounded-lg
-                    bg-escenzza-dark px-8 py-4
-                    text-sm font-semibold
-                    text-white transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:bg-escenzza">
+            <p
+              class="mt-8 max-w-xl text-base
+                     leading-8 text-gray-200
+                     sm:text-lg">
 
-            Explorar muebles
-            <span class="ml-3">→</span>
+              {{ slide.descripcion }}
 
-          </a>
+            </p>
 
-          <a href="#cotizacion"
-             class="inline-flex items-center
-                    justify-center rounded-lg
-                    border border-white/80
-                    px-8 py-4 text-sm
-                    font-semibold text-white
-                    transition-all duration-300
-                    hover:bg-white hover:text-black">
+            <div class="mt-10 flex flex-wrap gap-4">
 
-            Solicitar cotización
+              <a
+                href="#productos"
+                class="inline-flex items-center
+                       justify-center rounded-lg
+                       bg-escenzza-dark px-8 py-4
+                       text-sm font-semibold
+                       text-white transition-all
+                       duration-300
+                       hover:-translate-y-1
+                       hover:bg-escenzza">
 
-          </a>
+                Explorar muebles
+                <span class="ml-3">→</span>
 
+              </a>
+
+              <a
+                routerLink="/cotizaciones"
+                class="inline-flex items-center
+                       justify-center rounded-lg
+                       border border-white/80
+                       px-8 py-4 text-sm
+                       font-semibold text-white
+                       transition-all duration-300
+                       hover:bg-white hover:text-black">
+
+                Solicitar cotización
+
+              </a>
+
+            </div>
+
+          </div>
         </div>
 
       </div>
+
+    }
+
+    <!-- FLECHA ANTERIOR -->
+    <button
+      type="button"
+      (click)="anteriorSlide(); iniciarCarrusel()"
+      aria-label="Diapositiva anterior"
+      class="absolute left-4 top-1/2 z-20
+             flex h-11 w-11 -translate-y-1/2
+             items-center justify-center
+             rounded-full bg-black/45
+             text-white backdrop-blur-sm
+             transition hover:bg-[#087F9F]
+             sm:left-6 sm:h-12 sm:w-12">
+      ‹
+    </button>
+
+    <!-- FLECHA SIGUIENTE -->
+    <button
+      type="button"
+      (click)="siguienteSlide(); iniciarCarrusel()"
+      aria-label="Siguiente diapositiva"
+      class="absolute right-4 top-1/2 z-20
+             flex h-11 w-11 -translate-y-1/2
+             items-center justify-center
+             rounded-full bg-black/45
+             text-white backdrop-blur-sm
+             transition hover:bg-[#087F9F]
+             sm:right-6 sm:h-12 sm:w-12">
+      ›
+    </button>
+
+    <!-- INDICADORES INFERIORES (2 SLIDES) -->
+    <div
+      class="absolute bottom-8 left-1/2 z-20
+             flex -translate-x-1/2 items-center gap-3">
+
+      @for (slide of slidesPortada; track slide.src; let i = $index) {
+        <button
+          type="button"
+          (click)="irASlide(i)"
+          [attr.aria-label]="'Ir a diapositiva ' + (i + 1)"
+          [class.w-10]="slideActual === i"
+          [class.bg-[#76D8EA]]="slideActual === i"
+          [class.w-3]="slideActual !== i"
+          [class.bg-white/50]="slideActual !== i"
+          class="h-3 rounded-full transition-all duration-300 hover:bg-white">
+        </button>
+      }
+
     </div>
 
     <!-- Etiqueta inferior -->
-    <div class="absolute bottom-8 right-8
-                z-10 hidden text-right
-                text-xs uppercase tracking-widest
-                text-white/80 lg:block">
+    <div
+      class="absolute bottom-8 right-8
+             z-20 hidden text-right
+             text-xs uppercase tracking-widest
+             text-white/80 lg:block">
 
       <p>Fabricación</p>
       <p class="mt-1">Distribución · Instalación</p>
@@ -186,499 +269,497 @@
   </section>
 
 
- 
+  <!-- ========================================== -->
+  <!-- REALIDAD AUMENTADA Y REALIDAD VIRTUAL -->
+  <!-- ========================================== -->
 
-<!-- ========================================== -->
-<!-- REALIDAD AUMENTADA Y REALIDAD VIRTUAL -->
-<!-- ========================================== -->
+  <section
+    id="realidad-aumentada"
+    class="scroll-mt-36 bg-[#F5F8FA] px-5 py-20 sm:px-6 lg:px-8">
 
-<section
-  id="realidad-aumentada"
-  class="scroll-mt-36 bg-[#F5F8FA] px-5 py-20 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
 
-  <div class="mx-auto max-w-7xl">
+      <!-- ENCABEZADO -->
+      <div class="mx-auto max-w-3xl text-center">
 
-    <!-- ENCABEZADO -->
-    <div class="mx-auto max-w-3xl text-center">
+        <span
+          class="inline-flex rounded-full
+                 bg-[#DDF1F6] px-5 py-2
+                 text-xs font-bold uppercase
+                 tracking-[0.2em] text-[#087F9F]">
+          TECNOLOGÍA E INNOVACIÓN
+        </span>
 
-      <span
-        class="inline-flex rounded-full
-               bg-[#DDF1F6] px-5 py-2
-               text-xs font-bold uppercase
-               tracking-[0.2em] text-[#087F9F]">
-        TECNOLOGÍA E INNOVACIÓN
-      </span>
+        <h2
+          class="mt-6 font-heading text-3xl
+                 font-bold leading-tight
+                 text-[#111827] sm:text-4xl">
 
-      <h2
-        class="mt-6 font-heading text-3xl
-               font-bold leading-tight
-               text-[#111827] sm:text-4xl">
+          Descubre nuestros muebles de una manera diferente
 
-        Descubre nuestros muebles de una manera diferente
+        </h2>
 
-      </h2>
+        <p class="mx-auto mt-5 max-w-2xl
+                  text-base leading-8 text-gray-600">
 
-      <p class="mx-auto mt-5 max-w-2xl
-                text-base leading-8 text-gray-600">
+          Explora nuevas experiencias digitales
+          que te ayudarán a visualizar el mobiliario
+          de Escenzza Muebles.
 
-        Explora nuevas experiencias digitales
-        que te ayudarán a visualizar el mobiliario
-        de Escenzza Muebles.
+        </p>
 
-      </p>
+      </div>
 
-    </div>
+      <!-- TARJETAS AR Y VR -->
+      <div class="mt-14 grid gap-8 lg:grid-cols-2">
 
-    <!-- TARJETAS AR Y VR -->
-    <div class="mt-14 grid gap-8 lg:grid-cols-2">
+        <!-- ================================= -->
+        <!-- REALIDAD AUMENTADA -->
+        <!-- ================================= -->
+        <article
+          class="group flex flex-col overflow-hidden
+                 rounded-3xl border border-gray-100
+                 bg-white shadow-sm transition
+                 duration-300 hover:shadow-xl">
 
-      <!-- ================================= -->
-      <!-- REALIDAD AUMENTADA -->
-      <!-- ================================= -->
-      <article
-        class="group flex flex-col overflow-hidden
-               rounded-3xl border border-gray-100
-               bg-white shadow-sm transition
-               duration-300 hover:shadow-xl">
+          <!-- IMAGEN -->
+          <div class="relative h-64 overflow-hidden
+                      bg-gray-100 sm:h-72">
 
-        <!-- IMAGEN -->
-        <div class="relative h-64 overflow-hidden
-                    bg-gray-100 sm:h-72">
+            <img
+              src="/imagenes/proyectos/recepcion-marmol-madera.jpeg"
+              alt="Mobiliario Escenzza para visualización aumentada"
+              loading="lazy"
+              class="h-full w-full object-cover
+                     transition duration-500
+                     group-hover:scale-105">
 
-          <img
-            src="/imagenes/proyectos/recepcion-marmol-madera.jpeg"
-            alt="Mobiliario Escenzza para visualización aumentada"
-            loading="lazy"
-            class="h-full w-full object-cover
-                   transition duration-500
-                   group-hover:scale-105">
+            <div
+              class="absolute inset-0 bg-gradient-to-t
+                     from-black/55 via-transparent
+                     to-transparent">
+            </div>
 
-          <div
-            class="absolute inset-0 bg-gradient-to-t
-                   from-black/55 via-transparent
-                   to-transparent">
+            <!-- ETIQUETA -->
+            <div
+              class="absolute bottom-5 left-6
+                     rounded-xl border border-white/20
+                     bg-white/95 px-5 py-3 shadow-lg">
+
+              <p class="font-heading text-lg
+                        font-extrabold text-[#087F9F]">
+                ESCENZZA AR
+              </p>
+
+              <p class="mt-1 text-xs text-gray-500">
+                Realidad Aumentada
+              </p>
+
+            </div>
+
           </div>
 
-          <!-- ETIQUETA -->
-          <div
-            class="absolute bottom-5 left-6
-                   rounded-xl border border-white/20
-                   bg-white/95 px-5 py-3 shadow-lg">
+          <!-- INFORMACIÓN -->
+          <div class="flex flex-1 flex-col p-7 sm:p-9">
 
-            <p class="font-heading text-lg
-                      font-extrabold text-[#087F9F]">
-              ESCENZZA AR
-            </p>
+            <div>
 
-            <p class="mt-1 text-xs text-gray-500">
-              Realidad Aumentada
-            </p>
+              <span class="text-xs font-bold
+                           uppercase tracking-widest
+                           text-[#087F9F]">
+                VISUALIZA EN TU ESPACIO
+              </span>
 
-          </div>
+              <h3
+                class="mt-4 font-heading text-2xl
+                       font-bold leading-tight
+                       text-[#111827]">
 
-        </div>
+                Descubre cómo quedaría tu mueble
 
-        <!-- INFORMACIÓN -->
-        <div class="flex flex-1 flex-col p-7 sm:p-9">
+              </h3>
 
-          <div>
+              <p
+                class="mt-5 text-sm leading-8
+                       text-gray-600">
 
-            <span class="text-xs font-bold
-                         uppercase tracking-widest
-                         text-[#087F9F]">
-              VISUALIZA EN TU ESPACIO
-            </span>
+                Con nuestra aplicación de realidad aumentada
+                podrás visualizar modelos de muebles
+                utilizando la cámara de tu dispositivo
+                compatible.
 
-            <h3
-              class="mt-4 font-heading text-2xl
-                     font-bold leading-tight
-                     text-[#111827]">
+              </p>
 
-              Descubre cómo quedaría tu mueble
+              <p
+                class="mt-4 text-sm leading-8
+                       text-gray-600">
 
-            </h3>
+                Una nueva forma de imaginar
+                cómo se integrarían nuestros diseños
+                en tu hogar, oficina o negocio.
 
-            <p
-              class="mt-5 text-sm leading-8
-                     text-gray-600">
+              </p>
 
-              Con nuestra aplicación de realidad aumentada
-              podrás visualizar modelos de muebles
-              utilizando la cámara de tu dispositivo
-              compatible.
+              <!-- CARACTERÍSTICAS -->
+              <div class="mt-7 space-y-3">
 
-            </p>
+                <div class="flex items-center gap-3">
+                  <span class="font-bold text-[#087F9F]">✓</span>
+                  <span class="text-sm text-gray-600">
+                    Visualización mediante la cámara
+                  </span>
+                </div>
 
-            <p
-              class="mt-4 text-sm leading-8
-                     text-gray-600">
+                <div class="flex items-center gap-3">
+                  <span class="font-bold text-[#087F9F]">✓</span>
+                  <span class="text-sm text-gray-600">
+                    Modelos de mobiliario en 3D
+                  </span>
+                </div>
 
-              Una nueva forma de imaginar
-              cómo se integrarían nuestros diseños
-              en tu hogar, oficina o negocio.
+                <div class="flex items-center gap-3">
+                  <span class="font-bold text-[#087F9F]">✓</span>
+                  <span class="text-sm text-gray-600">
+                    Experiencia desde un dispositivo compatible
+                  </span>
+                </div>
 
-            </p>
-
-            <!-- CARACTERÍSTICAS -->
-            <div class="mt-7 space-y-3">
-
-              <div class="flex items-center gap-3">
-                <span class="font-bold text-[#087F9F]">✓</span>
-                <span class="text-sm text-gray-600">
-                  Visualización mediante la cámara
-                </span>
               </div>
 
-              <div class="flex items-center gap-3">
-                <span class="font-bold text-[#087F9F]">✓</span>
-                <span class="text-sm text-gray-600">
-                  Modelos de mobiliario en 3D
-                </span>
-              </div>
+            </div>
 
-              <div class="flex items-center gap-3">
-                <span class="font-bold text-[#087F9F]">✓</span>
-                <span class="text-sm text-gray-600">
-                  Experiencia desde un dispositivo compatible
-                </span>
+            <!-- DESCARGA AR -->
+            <div class="mt-auto pt-9">
+
+              <div
+                class="rounded-2xl border
+                       border-[#D1EAF0]
+                       bg-[#F2FAFC] p-6">
+
+                <h4
+                  class="text-center font-heading
+                         text-lg font-bold
+                         text-[#111827]">
+
+                  Descarga Escenzza AR
+
+                </h4>
+
+                @if (qrPlayStoreAr) {
+
+                  <!-- QR DE GOOGLE PLAY -->
+                  <div
+                    class="mt-6 flex flex-col
+                           items-center text-center">
+
+                    <img
+                      [src]="qrPlayStoreAr"
+                      alt="Código QR de Escenzza AR en Google Play"
+                      class="h-48 w-48 rounded-xl
+                             bg-white p-3 shadow-sm">
+
+                    <p
+                      class="mt-4 text-sm
+                             leading-7 text-gray-600">
+
+                      Escanea el QR para abrir
+                      nuestra aplicación en Google Play.
+
+                    </p>
+
+                    <a
+                      [href]="urlPlayStoreAr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-6 flex w-full
+                             items-center justify-center
+                             rounded-xl bg-[#087F9F]
+                             px-6 py-4 text-center
+                             text-sm font-bold
+                             text-white transition
+                             hover:bg-[#065E79]">
+
+                      Descargar en Google Play ↗
+
+                    </a>
+
+                  </div>
+
+                } @else {
+
+                  <!-- DESCARGA PENDIENTE -->
+                  <div
+                    class="mt-6 flex flex-col
+                           items-center text-center">
+
+                    <div
+                      class="flex h-20 w-20
+                             items-center justify-center
+                             rounded-2xl bg-white
+                             text-[#087F9F] shadow-sm">
+
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="42"
+                        height="42"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <rect x="3" y="3"
+                              width="7" height="7" rx="1">
+                        </rect>
+
+                        <rect x="14" y="3"
+                              width="7" height="7" rx="1">
+                        </rect>
+
+                        <rect x="3" y="14"
+                              width="7" height="7" rx="1">
+                        </rect>
+
+                        <path
+                          d="M14 14h3v3h-3z
+                             M20 14v3
+                             M14 20h3
+                             M20 20h1">
+                        </path>
+
+                      </svg>
+
+                    </div>
+
+                    <p
+                      class="mt-5 font-bold
+                             text-[#087F9F]">
+
+                      Próximamente en Google Play
+
+                    </p>
+
+                    <p
+                      class="mt-3 text-sm leading-7
+                             text-gray-600">
+
+                      Aquí aparecerá el código QR
+                      para descargar la aplicación
+                      cuando esté publicada.
+
+                    </p>
+
+                  </div>
+
+                }
+
               </div>
 
             </div>
 
           </div>
 
-          <!-- DESCARGA AR -->
-          <div class="mt-auto pt-9">
+        </article>
+
+        <!-- ================================= -->
+        <!-- REALIDAD VIRTUAL -->
+        <!-- ================================= -->
+        <article
+          class="group flex flex-col overflow-hidden
+                 rounded-3xl border border-gray-100
+                 bg-white shadow-sm transition
+                 duration-300 hover:shadow-xl">
+
+          <!-- IMAGEN -->
+          <div
+            class="relative h-64 overflow-hidden
+                   bg-gray-100 sm:h-72">
+
+            <img
+              src="/imagenes/proyectos/estaciones-trabajo-oficina.jpeg"
+              alt="Mobiliario de oficina de Escenzza Muebles"
+              loading="lazy"
+              class="h-full w-full object-cover
+                     transition duration-500
+                     group-hover:scale-105">
 
             <div
-              class="rounded-2xl border
-                     border-[#D1EAF0]
-                     bg-[#F2FAFC] p-6">
+              class="absolute inset-0 bg-gradient-to-t
+                     from-black/55 via-transparent
+                     to-transparent">
+            </div>
 
-              <h4
-                class="text-center font-heading
-                       text-lg font-bold
+            <!-- ETIQUETA -->
+            <div
+              class="absolute bottom-5 left-6
+                     rounded-xl border border-white/20
+                     bg-white/95 px-5 py-3 shadow-lg">
+
+              <p
+                class="font-heading text-lg
+                       font-extrabold text-[#087F9F]">
+
+                ESCENZZA VR
+
+              </p>
+
+              <p class="mt-1 text-xs text-gray-500">
+                Realidad Virtual
+              </p>
+
+            </div>
+
+          </div>
+
+          <!-- INFORMACIÓN -->
+          <div class="flex flex-1 flex-col p-7 sm:p-9">
+
+            <div>
+
+              <span
+                class="text-xs font-bold uppercase
+                       tracking-widest text-[#087F9F]">
+
+                EXPERIENCIA INTERACTIVA
+
+              </span>
+
+              <h3
+                class="mt-4 font-heading text-2xl
+                       font-bold leading-tight
                        text-[#111827]">
 
-                Descarga Escenzza AR
+                Explora espacios virtuales en 3D
 
-              </h4>
+              </h3>
 
-              @if (qrPlayStoreAr) {
+              <p
+                class="mt-5 text-sm leading-8
+                       text-gray-600">
 
-                <!-- QR DE GOOGLE PLAY -->
-                <div
-                  class="mt-6 flex flex-col
-                         items-center text-center">
+                Estamos preparando una experiencia
+                digital tipo videojuego en la que podrás
+                recorrer ambientes virtuales
+                y conocer diferentes propuestas de mobiliario.
 
-                  <img
-                    [src]="qrPlayStoreAr"
-                    alt="Código QR de Escenzza AR en Google Play"
-                    class="h-48 w-48 rounded-xl
-                           bg-white p-3 shadow-sm">
+              </p>
 
-                  <p
-                    class="mt-4 text-sm
-                           leading-7 text-gray-600">
+              <p
+                class="mt-4 text-sm leading-8
+                       text-gray-600">
 
-                    Escanea el QR para abrir
-                    nuestra aplicación en Google Play.
+                Descubre una forma diferente de conocer
+                los diseños de Escenzza Muebles
+                a través de un entorno interactivo.
 
-                  </p>
+              </p>
 
-                  <a
-                    [href]="urlPlayStoreAr"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="mt-6 flex w-full
-                           items-center justify-center
-                           rounded-xl bg-[#087F9F]
-                           px-6 py-4 text-center
-                           text-sm font-bold
-                           text-white transition
-                           hover:bg-[#065E79]">
+              <!-- CARACTERÍSTICAS -->
+              <div class="mt-7 space-y-3">
 
-                    Descargar en Google Play ↗
+                <div class="flex items-center gap-3">
 
-                  </a>
+                  <span class="font-bold text-[#087F9F]">✓</span>
+
+                  <span class="text-sm text-gray-600">
+                    Recorridos por espacios digitales
+                  </span>
 
                 </div>
 
-              } @else {
+                <div class="flex items-center gap-3">
 
-                <!-- DESCARGA PENDIENTE -->
-                <div
-                  class="mt-6 flex flex-col
-                         items-center text-center">
+                  <span class="font-bold text-[#087F9F]">✓</span>
+
+                  <span class="text-sm text-gray-600">
+                    Visualización de muebles 3D
+                  </span>
+
+                </div>
+
+                <div class="flex items-center gap-3">
+
+                  <span class="font-bold text-[#087F9F]">✓</span>
+
+                  <span class="text-sm text-gray-600">
+                    Interacción tipo videojuego
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- ACCESO A VR -->
+            <div class="mt-auto pt-9">
+
+              <div
+                class="rounded-2xl border
+                       border-[#D1EAF0]
+                       bg-[#F2FAFC] p-6">
+
+                <div class="text-center">
 
                   <div
-                    class="flex h-20 w-20
+                    class="mx-auto flex h-20 w-20
                            items-center justify-center
                            rounded-2xl bg-white
-                           text-[#087F9F] shadow-sm">
+                           text-4xl shadow-sm">
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="42"
-                      height="42"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round">
-
-                      <rect x="3" y="3"
-                            width="7" height="7" rx="1">
-                      </rect>
-
-                      <rect x="14" y="3"
-                            width="7" height="7" rx="1">
-                      </rect>
-
-                      <rect x="3" y="14"
-                            width="7" height="7" rx="1">
-                      </rect>
-
-                      <path
-                        d="M14 14h3v3h-3z
-                           M20 14v3
-                           M14 20h3
-                           M20 20h1">
-                      </path>
-
-                    </svg>
+                    🎮
 
                   </div>
 
-                  <p
-                    class="mt-5 font-bold
-                           text-[#087F9F]">
+                  <h4
+                    class="mt-5 font-heading
+                           text-lg font-bold
+                           text-[#111827]">
 
-                    Próximamente en Google Play
+                    Escenzza Virtual
 
-                  </p>
+                  </h4>
 
                   <p
                     class="mt-3 text-sm leading-7
                            text-gray-600">
 
-                    Aquí aparecerá el código QR
-                    para descargar la aplicación
-                    cuando esté publicada.
+                    Conoce nuestra página de realidad
+                    virtual, preparada para integrar
+                    próximamente la experiencia
+                    interactiva de Unity.
 
                   </p>
 
                 </div>
 
-              }
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </article>
-
-      <!-- ================================= -->
-      <!-- REALIDAD VIRTUAL -->
-      <!-- ================================= -->
-      <article
-        class="group flex flex-col overflow-hidden
-               rounded-3xl border border-gray-100
-               bg-white shadow-sm transition
-               duration-300 hover:shadow-xl">
-
-        <!-- IMAGEN -->
-        <div
-          class="relative h-64 overflow-hidden
-                 bg-gray-100 sm:h-72">
-
-          <img
-            src="/imagenes/proyectos/estaciones-trabajo-oficina.jpeg"
-            alt="Mobiliario de oficina de Escenzza Muebles"
-            loading="lazy"
-            class="h-full w-full object-cover
-                   transition duration-500
-                   group-hover:scale-105">
-
-          <div
-            class="absolute inset-0 bg-gradient-to-t
-                   from-black/55 via-transparent
-                   to-transparent">
-          </div>
-
-          <!-- ETIQUETA -->
-          <div
-            class="absolute bottom-5 left-6
-                   rounded-xl border border-white/20
-                   bg-white/95 px-5 py-3 shadow-lg">
-
-            <p
-              class="font-heading text-lg
-                     font-extrabold text-[#087F9F]">
-
-              ESCENZZA VR
-
-            </p>
-
-            <p class="mt-1 text-xs text-gray-500">
-              Realidad Virtual
-            </p>
-
-          </div>
-
-        </div>
-
-        <!-- INFORMACIÓN -->
-        <div class="flex flex-1 flex-col p-7 sm:p-9">
-
-          <div>
-
-            <span
-              class="text-xs font-bold uppercase
-                     tracking-widest text-[#087F9F]">
-
-              EXPERIENCIA INTERACTIVA
-
-            </span>
-
-            <h3
-              class="mt-4 font-heading text-2xl
-                     font-bold leading-tight
-                     text-[#111827]">
-
-              Explora espacios virtuales en 3D
-
-            </h3>
-
-            <p
-              class="mt-5 text-sm leading-8
-                     text-gray-600">
-
-              Estamos preparando una experiencia
-              digital tipo videojuego en la que podrás
-              recorrer ambientes virtuales
-              y conocer diferentes propuestas de mobiliario.
-
-            </p>
-
-            <p
-              class="mt-4 text-sm leading-8
-                     text-gray-600">
-
-              Descubre una forma diferente de conocer
-              los diseños de Escenzza Muebles
-              a través de un entorno interactivo.
-
-            </p>
-
-            <!-- CARACTERÍSTICAS -->
-            <div class="mt-7 space-y-3">
-
-              <div class="flex items-center gap-3">
-
-                <span class="font-bold text-[#087F9F]">✓</span>
-
-                <span class="text-sm text-gray-600">
-                  Recorridos por espacios digitales
-                </span>
-
-              </div>
-
-              <div class="flex items-center gap-3">
-
-                <span class="font-bold text-[#087F9F]">✓</span>
-
-                <span class="text-sm text-gray-600">
-                  Visualización de muebles 3D
-                </span>
-
-              </div>
-
-              <div class="flex items-center gap-3">
-
-                <span class="font-bold text-[#087F9F]">✓</span>
-
-                <span class="text-sm text-gray-600">
-                  Interacción tipo videojuego
-                </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- ACCESO A VR -->
-          <div class="mt-auto pt-9">
-
-            <div
-              class="rounded-2xl border
-                     border-[#D1EAF0]
-                     bg-[#F2FAFC] p-6">
-
-              <div class="text-center">
-
-                <div
-                  class="mx-auto flex h-20 w-20
+                <a
+                  routerLink="/realidad-virtual"
+                  class="mt-6 flex w-full
                          items-center justify-center
-                         rounded-2xl bg-white
-                         text-4xl shadow-sm">
+                         rounded-xl bg-[#087F9F]
+                         px-6 py-4 text-center
+                         text-sm font-bold text-white
+                         transition hover:bg-[#065E79]">
 
-                  🎮
+                  Explorar realidad virtual →
 
-                </div>
-
-                <h4
-                  class="mt-5 font-heading
-                         text-lg font-bold
-                         text-[#111827]">
-
-                  Escenzza Virtual
-
-                </h4>
-
-                <p
-                  class="mt-3 text-sm leading-7
-                         text-gray-600">
-
-                  Conoce nuestra página de realidad
-                  virtual, preparada para integrar
-                  próximamente la experiencia
-                  interactiva de Unity.
-
-                </p>
+                </a>
 
               </div>
-
-              <a
-                routerLink="/realidad-virtual"
-                class="mt-6 flex w-full
-                       items-center justify-center
-                       rounded-xl bg-[#087F9F]
-                       px-6 py-4 text-center
-                       text-sm font-bold text-white
-                       transition hover:bg-[#065E79]">
-
-                Explorar realidad virtual →
-
-              </a>
 
             </div>
 
           </div>
 
-        </div>
+        </article>
 
-      </article>
+      </div>
 
     </div>
 
-  </div>
-
-</section>
+  </section>
 
 
   <!-- ================================== -->
@@ -960,802 +1041,802 @@
   </section>
 
 
-<!-- ===================================== -->
-<!-- NOSOTROS - ESCENZZA MUEBLES -->
-<!-- ===================================== -->
+  <!-- ===================================== -->
+  <!-- NOSOTROS - ESCENZZA MUEBLES -->
+  <!-- ===================================== -->
 
-<section
-  id="nosotros"
-  class="scroll-mt-36 overflow-hidden bg-white">
+  <section
+    id="nosotros"
+    class="scroll-mt-36 overflow-hidden bg-white">
 
-  <!-- PRESENTACIÓN -->
-  <div class="px-6 py-20 lg:px-8">
+    <!-- PRESENTACIÓN -->
+    <div class="px-6 py-20 lg:px-8">
 
-    <div
-      class="mx-auto grid max-w-7xl
-             items-center gap-14 lg:grid-cols-2">
-
-      <!-- TEXTO -->
-      <div>
-
-        <span
-          class="text-xs font-bold uppercase
-                 tracking-[0.3em] text-escenzza-dark">
-          CONÓCENOS
-        </span>
-
-        <h2
-          class="mt-5 font-heading text-4xl
-                 font-bold leading-tight
-                 text-escenzza-black sm:text-5xl">
-
-          Creamos muebles que transforman espacios
-
-        </h2>
-
-        <div
-          class="mt-6 h-1 w-24 rounded-full
-                 bg-escenzza">
-        </div>
-
-        <p
-          class="mt-8 text-base leading-8
-                 text-escenzza-gray">
-
-          En <strong>Escenzza Muebles</strong>
-          nos dedicamos a ofrecer soluciones
-          de mobiliario para hogares, oficinas
-          y espacios comerciales, combinando
-          funcionalidad, diseño y calidad.
-
-        </p>
-
-        <p
-          class="mt-5 leading-8 text-escenzza-gray">
-
-          Trabajamos con proyectos de mobiliario
-          adaptados a las necesidades de cada cliente,
-          considerando las dimensiones del espacio,
-          los materiales y las características
-          de cada diseño.
-
-        </p>
-
-        <p
-          class="mt-5 leading-8 text-escenzza-gray">
-
-          Nuestra experiencia incluye proyectos
-          de mobiliario enviados a diferentes
-          estados de México e instalaciones
-          realizadas en distintas localidades
-          de Jalisco.
-
-        </p>
-
-
-<!-- AÑOS DE EXPERIENCIA -->
-<div
-  class="mt-8 flex max-w-md items-center gap-5
-         rounded-2xl border border-[#B8DDE6]
-         bg-escenzza-ice px-6 py-5">
-
-  <!-- NÚMERO DE AÑOS -->
-  <div
-    class="font-heading text-5xl font-extrabold
-           text-escenzza-dark">
-    5
-  </div>
-
-  <!-- DESCRIPCIÓN -->
-  <div>
-
-    <h3
-      class="font-heading text-lg font-bold
-             text-escenzza-black">
-      Años de experiencia
-    </h3>
-
-    <p
-      class="mt-1 text-sm leading-6
-             text-escenzza-gray">
-      Creando soluciones de mobiliario
-      para diferentes espacios.
-    </p>
-
-  </div>
-
-</div>
-
-
-        <div class="mt-9 flex flex-wrap gap-4">
-
-          <a
-            href="/proyectos"
-            class="inline-flex items-center
-                   justify-center rounded-lg
-                   bg-escenzza-dark px-7 py-4
-                   text-sm font-semibold text-white
-                   transition hover:bg-escenzza-black">
-
-            Conocer nuestros proyectos →
-
-          </a>
-
-          <a
-            href="/servicios"
-            class="inline-flex items-center
-                   justify-center rounded-lg
-                   border border-escenzza-dark
-                   px-7 py-4 text-sm font-semibold
-                   text-escenzza-dark transition
-                   hover:bg-escenzza-ice">
-
-            Nuestros servicios
-
-          </a>
-
-        </div>
-
-      </div>
-
-      <!-- IMÁGENES -->
-      <div class="relative">
-
-        <div
-          class="overflow-hidden rounded-2xl
-                 shadow-xl">
-
-          <img
-            src="/imagenes/proyectos/recepcion-marmol-madera.jpeg"
-            alt="Mobiliario para recepción de Escenzza Muebles"
-            loading="lazy"
-            class="h-[420px] w-full object-cover
-                   lg:h-[520px]">
-
-        </div>
-
-        <!-- IMAGEN SECUNDARIA -->
-        <div
-          class="absolute -bottom-8 -left-3
-                 hidden w-52 overflow-hidden
-                 rounded-xl border-8 border-white
-                 shadow-xl sm:block lg:-left-10">
-
-          <img
-            src="/imagenes/proyectos/recepcion-curva-fabricacion.jpeg"
-            alt="Proceso de fabricación de mobiliario"
-            loading="lazy"
-            class="h-48 w-full object-cover">
-
-        </div>
-
-        <!-- DETALLE DECORATIVO -->
-        <div
-          class="absolute -right-3 -top-4
-                 -z-10 h-36 w-36 rounded-2xl
-                 bg-escenzza-ice">
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
- 
-<!-- ======================================= -->
-<!-- MISIÓN, VISIÓN Y VALORES -->
-<!-- ======================================= -->
-
-<div class="bg-escenzza-light px-6 py-20 lg:px-8">
-
-  <div class="mx-auto max-w-7xl">
-
-    <!-- ENCABEZADO -->
-    <div class="text-center">
-
-      <span
-        class="text-xs font-bold uppercase
-               tracking-[0.25em] text-escenzza-dark">
-        NUESTRA IDENTIDAD
-      </span>
-
-      <h2
-        class="mt-5 font-heading text-3xl
-               font-bold text-escenzza-black
-               sm:text-4xl">
-        Misión, visión y valores
-      </h2>
-
-      <p
-        class="mx-auto mt-5 max-w-2xl
-               leading-8 text-escenzza-gray">
-        Trabajamos con calidad, dedicación y
-        calidez humana para hacer realidad
-        las ideas de nuestros clientes.
-      </p>
-
-    </div>
-
-    <!-- MISIÓN Y VISIÓN -->
-    <div class="mt-14 grid gap-8 md:grid-cols-2">
-
-      <!-- MISIÓN -->
-      <article
-        class="rounded-2xl border border-gray-100
-               bg-white p-8 shadow-sm
-               transition hover:shadow-lg sm:p-10">
-
-        <div
-          class="flex h-16 w-16 items-center
-                 justify-center rounded-xl
-                 bg-escenzza-ice text-3xl">
-          🎯
-        </div>
-
-        <h3
-          class="mt-7 font-heading text-2xl
-                 font-bold text-escenzza-black">
-          Nuestra misión
-        </h3>
-
-        <div
-          class="mt-4 h-1 w-14 rounded-full
-                 bg-escenzza">
-        </div>
-
-        <p
-          class="mt-6 leading-8 text-escenzza-gray">
-          Transformar las ideas de nuestros
-          clientes en muebles que hagan realidad
-          lo que imaginan, ofreciendo productos
-          de calidad, cuidando cada detalle
-          y buscando siempre su satisfacción
-          con el resultado final.
-        </p>
-
-      </article>
-
-      <!-- VISIÓN -->
-      <article
-        class="rounded-2xl border border-gray-100
-               bg-white p-8 shadow-sm
-               transition hover:shadow-lg sm:p-10">
-
-        <div
-          class="flex h-16 w-16 items-center
-                 justify-center rounded-xl
-                 bg-escenzza-ice text-3xl">
-          🌎
-        </div>
-
-        <h3
-          class="mt-7 font-heading text-2xl
-                 font-bold text-escenzza-black">
-          Nuestra visión
-        </h3>
-
-        <div
-          class="mt-4 h-1 w-14 rounded-full
-                 bg-escenzza">
-        </div>
-
-        <p
-          class="mt-6 leading-8 text-escenzza-gray">
-          Crecer y expandirnos como empresa,
-          llevando nuestros muebles a más estados
-          de México y siendo reconocidos en nuevos
-          lugares por la calidad, dedicación
-          y esmero que ponemos en cada uno
-          de nuestros trabajos.
-        </p>
-
-      </article>
-
-    </div>
-
-    <!-- VALORES -->
-    <div class="mt-20">
-
-      <div class="text-center">
-
-        <span
-          class="text-xs font-bold uppercase
-                 tracking-[0.25em] text-escenzza-dark">
-          LO QUE NOS CARACTERIZA
-        </span>
-
-        <h2
-          class="mt-4 font-heading text-3xl
-                 font-bold text-escenzza-black">
-          Nuestros valores
-        </h2>
-
-        <p
-          class="mx-auto mt-5 max-w-3xl
-                 leading-8 text-escenzza-gray">
-          En Escenzza Muebles nos caracteriza
-          brindar un servicio completo,
-          desde la planeación de cada proyecto
-          hasta la instalación final.
-
-          Nuestro compromiso es cumplir
-          las expectativas de nuestros clientes,
-          ofreciendo siempre una atención
-          cálida, humana y cercana.
-        </p>
-
-      </div>
-
-      <!-- TARJETAS DE VALORES -->
       <div
-        class="mt-12 grid gap-6
-               sm:grid-cols-2 lg:grid-cols-4">
+        class="mx-auto grid max-w-7xl
+               items-center gap-14 lg:grid-cols-2">
 
-        @for (valor of [
-          {
-            icono: '📐',
-            nombre: 'Servicio integral',
-            descripcion: 'Acompañamos a nuestros clientes desde la planeación hasta la instalación final.'
-          },
-          {
-            icono: '🤝',
-            nombre: 'Compromiso',
-            descripcion: 'Trabajamos para cumplir las expectativas de quienes confían en nosotros.'
-          },
-          {
-            icono: '💙',
-            nombre: 'Calidez humana',
-            descripcion: 'Ofrecemos una atención cercana, amable y humana en cada etapa.'
-          },
-          {
-            icono: '✨',
-            nombre: 'Vocación de servicio',
-            descripcion: 'Creemos en servir siempre, con disposición, respeto y dedicación.'
-          }
-        ]; track valor.nombre) {
+        <!-- TEXTO -->
+        <div>
 
+          <span
+            class="text-xs font-bold uppercase
+                   tracking-[0.3em] text-escenzza-dark">
+            CONÓCENOS
+          </span>
+
+          <h2
+            class="mt-5 font-heading text-4xl
+                   font-bold leading-tight
+                   text-escenzza-black sm:text-5xl">
+
+            Creamos muebles que transforman espacios
+
+          </h2>
+
+          <div
+            class="mt-6 h-1 w-24 rounded-full
+                   bg-escenzza">
+          </div>
+
+          <p
+            class="mt-8 text-base leading-8
+                   text-escenzza-gray">
+
+            En <strong>Escenzza Muebles</strong>
+            nos dedicamos a ofrecer soluciones
+            de mobiliario para hogares, oficinas
+            y espacios comerciales, combinando
+            funcionalidad, diseño y calidad.
+
+          </p>
+
+          <p
+            class="mt-5 leading-8 text-escenzza-gray">
+
+            Trabajamos con proyectos de mobiliario
+            adaptados a las necesidades de cada cliente,
+            considerando las dimensiones del espacio,
+            los materiales y las características
+            de cada diseño.
+
+          </p>
+
+          <p
+            class="mt-5 leading-8 text-escenzza-gray">
+
+            Nuestra experiencia incluye proyectos
+            de mobiliario enviados a diferentes
+            estados de México e instalaciones
+            realizadas en distintas localidades
+            de Jalisco.
+
+          </p>
+
+
+          <!-- AÑOS DE EXPERIENCIA -->
+          <div
+            class="mt-8 flex max-w-md items-center gap-5
+                   rounded-2xl border border-[#B8DDE6]
+                   bg-escenzza-ice px-6 py-5">
+
+            <!-- NÚMERO DE AÑOS -->
+            <div
+              class="font-heading text-5xl font-extrabold
+                     text-escenzza-dark">
+              5
+            </div>
+
+            <!-- DESCRIPCIÓN -->
+            <div>
+
+              <h3
+                class="font-heading text-lg font-bold
+                       text-escenzza-black">
+                Años de experiencia
+              </h3>
+
+              <p
+                class="mt-1 text-sm leading-6
+                       text-escenzza-gray">
+                Creando soluciones de mobiliario
+                para diferentes espacios.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="mt-9 flex flex-wrap gap-4">
+
+            <a
+              routerLink="/proyectos"
+              class="inline-flex items-center
+                     justify-center rounded-lg
+                     bg-escenzza-dark px-7 py-4
+                     text-sm font-semibold text-white
+                     transition hover:bg-escenzza-black">
+
+              Conocer nuestros proyectos →
+
+            </a>
+
+            <a
+              routerLink="/servicios"
+              class="inline-flex items-center
+                     justify-center rounded-lg
+                     border border-escenzza-dark
+                     px-7 py-4 text-sm font-semibold
+                     text-escenzza-dark transition
+                     hover:bg-escenzza-ice">
+
+              Nuestros servicios
+
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- IMÁGENES -->
+        <div class="relative">
+
+          <div
+            class="overflow-hidden rounded-2xl
+                   shadow-xl">
+
+            <img
+              src="/imagenes/proyectos/recepcion-marmol-madera.jpeg"
+              alt="Mobiliario para recepción de Escenzza Muebles"
+              loading="lazy"
+              class="h-[420px] w-full object-cover
+                     lg:h-[520px]">
+
+          </div>
+
+          <!-- IMAGEN SECUNDARIA -->
+          <div
+            class="absolute -bottom-8 -left-3
+                   hidden w-52 overflow-hidden
+                   rounded-xl border-8 border-white
+                   shadow-xl sm:block lg:-left-10">
+
+            <img
+              src="/imagenes/proyectos/recepcion-curva-fabricacion.jpeg"
+              alt="Proceso de fabricación de mobiliario"
+              loading="lazy"
+              class="h-48 w-full object-cover">
+
+          </div>
+
+          <!-- DETALLE DECORATIVO -->
+          <div
+            class="absolute -right-3 -top-4
+                   -z-10 h-36 w-36 rounded-2xl
+                   bg-escenzza-ice">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ======================================= -->
+    <!-- MISIÓN, VISIÓN Y VALORES -->
+    <!-- ======================================= -->
+
+    <div class="bg-escenzza-light px-6 py-20 lg:px-8">
+
+      <div class="mx-auto max-w-7xl">
+
+        <!-- ENCABEZADO -->
+        <div class="text-center">
+
+          <span
+            class="text-xs font-bold uppercase
+                   tracking-[0.25em] text-escenzza-dark">
+            NUESTRA IDENTIDAD
+          </span>
+
+          <h2
+            class="mt-5 font-heading text-3xl
+                   font-bold text-escenzza-black
+                   sm:text-4xl">
+            Misión, visión y valores
+          </h2>
+
+          <p
+            class="mx-auto mt-5 max-w-2xl
+                   leading-8 text-escenzza-gray">
+            Trabajamos con calidad, dedicación y
+            calidez humana para hacer realidad
+            las ideas de nuestros clientes.
+          </p>
+
+        </div>
+
+        <!-- MISIÓN Y VISIÓN -->
+        <div class="mt-14 grid gap-8 md:grid-cols-2">
+
+          <!-- MISIÓN -->
           <article
             class="rounded-2xl border border-gray-100
-                   bg-white p-7 text-center
-                   shadow-sm transition duration-300
-                   hover:-translate-y-1 hover:shadow-lg">
+                   bg-white p-8 shadow-sm
+                   transition hover:shadow-lg sm:p-10">
 
             <div
-              class="mx-auto flex h-16 w-16
-                     items-center justify-center
-                     rounded-2xl bg-escenzza-ice
-                     text-3xl">
+              class="flex h-16 w-16 items-center
+                     justify-center rounded-xl
+                     bg-escenzza-ice text-3xl">
+              🎯
+            </div>
 
-              {{ valor.icono }}
+            <h3
+              class="mt-7 font-heading text-2xl
+                     font-bold text-escenzza-black">
+              Nuestra misión
+            </h3>
 
+            <div
+              class="mt-4 h-1 w-14 rounded-full
+                     bg-escenzza">
+            </div>
+
+            <p
+              class="mt-6 leading-8 text-escenzza-gray">
+              Transformar las ideas de nuestros
+              clientes en muebles que hagan realidad
+              lo que imaginan, ofreciendo productos
+              de calidad, cuidando cada detalle
+              y buscando siempre su satisfacción
+              con el resultado final.
+            </p>
+
+          </article>
+
+          <!-- VISIÓN -->
+          <article
+            class="rounded-2xl border border-gray-100
+                   bg-white p-8 shadow-sm
+                   transition hover:shadow-lg sm:p-10">
+
+            <div
+              class="flex h-16 w-16 items-center
+                     justify-center rounded-xl
+                     bg-escenzza-ice text-3xl">
+              🌎
+            </div>
+
+            <h3
+              class="mt-7 font-heading text-2xl
+                     font-bold text-escenzza-black">
+              Nuestra visión
+            </h3>
+
+            <div
+              class="mt-4 h-1 w-14 rounded-full
+                     bg-escenzza">
+            </div>
+
+            <p
+              class="mt-6 leading-8 text-escenzza-gray">
+              Crecer y expandirnos como empresa,
+              llevando nuestros muebles a más estados
+              de México y siendo reconocidos en nuevos
+              lugares por la calidad, dedicación
+              y esmero que ponemos en cada uno
+              de nuestros trabajos.
+            </p>
+
+          </article>
+
+        </div>
+
+        <!-- VALORES -->
+        <div class="mt-20">
+
+          <div class="text-center">
+
+            <span
+              class="text-xs font-bold uppercase
+                     tracking-[0.25em] text-escenzza-dark">
+              LO QUE NOS CARACTERIZA
+            </span>
+
+            <h2
+              class="mt-4 font-heading text-3xl
+                     font-bold text-escenzza-black">
+              Nuestros valores
+            </h2>
+
+            <p
+              class="mx-auto mt-5 max-w-3xl
+                     leading-8 text-escenzza-gray">
+              En Escenzza Muebles nos caracteriza
+              brindar un servicio completo,
+              desde la planeación de cada proyecto
+              hasta la instalación final.
+
+              Nuestro compromiso es cumplir
+              las expectativas de nuestros clientes,
+              ofreciendo siempre una atención
+              cálida, humana y cercana.
+            </p>
+
+          </div>
+
+          <!-- TARJETAS DE VALORES -->
+          <div
+            class="mt-12 grid gap-6
+                   sm:grid-cols-2 lg:grid-cols-4">
+
+            @for (valor of [
+              {
+                icono: '📐',
+                nombre: 'Servicio integral',
+                descripcion: 'Acompañamos a nuestros clientes desde la planeación hasta la instalación final.'
+              },
+              {
+                icono: '🤝',
+                nombre: 'Compromiso',
+                descripcion: 'Trabajamos para cumplir las expectativas de quienes confían en nosotros.'
+              },
+              {
+                icono: '💙',
+                nombre: 'Calidez humana',
+                descripcion: 'Ofrecemos una atención cercana, amable y humana en cada etapa.'
+              },
+              {
+                icono: '✨',
+                nombre: 'Vocación de servicio',
+                descripcion: 'Creemos en servir siempre, con disposición, respeto y dedicación.'
+              }
+            ]; track valor.nombre) {
+
+              <article
+                class="rounded-2xl border border-gray-100
+                       bg-white p-7 text-center
+                       shadow-sm transition duration-300
+                       hover:-translate-y-1 hover:shadow-lg">
+
+                <div
+                  class="mx-auto flex h-16 w-16
+                         items-center justify-center
+                         rounded-2xl bg-escenzza-ice
+                         text-3xl">
+
+                  {{ valor.icono }}
+
+                </div>
+
+                <h3
+                  class="mt-6 font-heading text-lg
+                         font-bold text-escenzza-black">
+
+                  {{ valor.nombre }}
+
+                </h3>
+
+                <p
+                  class="mt-4 text-sm leading-7
+                         text-escenzza-gray">
+
+                  {{ valor.descripcion }}
+
+                </p>
+
+              </article>
+
+            }
+
+          </div>
+
+          <!-- FRASE QUE REPRESENTA A ESCENZZA -->
+          <div
+            class="mt-12 rounded-2xl
+                   bg-escenzza-dark px-8 py-12
+                   text-center text-white">
+
+            <span
+              class="text-xs font-bold uppercase
+                     tracking-[0.25em] text-white/80">
+              NUESTRA FILOSOFÍA
+            </span>
+
+            <h3
+              class="mt-5 font-heading text-3xl
+                     font-bold leading-tight
+                     sm:text-4xl">
+              Servir, siempre servir.
+            </h3>
+
+            <p
+              class="mx-auto mt-5 max-w-2xl
+                     leading-8 text-white/90">
+              Más que entregar muebles, buscamos
+              construir relaciones de confianza
+              mediante la calidad de nuestro trabajo
+              y una atención con calidez humana.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LO QUE NOS DISTINGUE -->
+    <div class="bg-white px-6 py-20 lg:px-8">
+
+      <div class="mx-auto max-w-7xl">
+
+        <div class="mx-auto max-w-3xl text-center">
+
+          <span
+            class="text-xs font-bold uppercase
+                   tracking-[0.25em] text-escenzza-dark">
+            NUESTRO COMPROMISO
+          </span>
+
+          <h2
+            class="mt-4 font-heading text-3xl
+                   font-bold text-escenzza-black
+                   sm:text-4xl">
+            Más que fabricar muebles
+          </h2>
+
+          <p
+            class="mt-5 leading-8 text-escenzza-gray">
+            Buscamos que cada cliente pueda visualizar
+            su proyecto y contar con información
+            clara durante las distintas etapas
+            de su realización.
+          </p>
+
+        </div>
+
+        <div
+          class="mt-14 grid gap-6
+                 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- RENDER -->
+          <article
+            class="rounded-2xl border border-gray-100
+                   bg-escenzza-light p-7
+                   transition hover:shadow-lg">
+
+            <div
+              class="flex h-14 w-14 items-center
+                     justify-center rounded-xl
+                     bg-escenzza-ice text-2xl">
+              🖥️
             </div>
 
             <h3
               class="mt-6 font-heading text-lg
                      font-bold text-escenzza-black">
-
-              {{ valor.nombre }}
-
+              Render del proyecto
             </h3>
 
             <p
               class="mt-4 text-sm leading-7
                      text-escenzza-gray">
-
-              {{ valor.descripcion }}
-
+              Visualización para que el cliente
+              tenga una idea de cómo quedaría
+              su mueble dentro del espacio.
             </p>
 
           </article>
 
-        }
+          <!-- MEDIDAS -->
+          <article
+            class="rounded-2xl border border-gray-100
+                   bg-escenzza-light p-7
+                   transition hover:shadow-lg">
+
+            <div
+              class="flex h-14 w-14 items-center
+                     justify-center rounded-xl
+                     bg-escenzza-ice text-2xl">
+              📏
+            </div>
+
+            <h3
+              class="mt-6 font-heading text-lg
+                     font-bold text-escenzza-black">
+              Medidas reales
+            </h3>
+
+            <p
+              class="mt-4 text-sm leading-7
+                     text-escenzza-gray">
+              Toma de medidas en sitio
+              para adaptar el mobiliario
+              a las dimensiones del lugar.
+            </p>
+
+          </article>
+
+          <!-- INSTALACIÓN -->
+          <article
+            class="rounded-2xl border border-gray-100
+                   bg-escenzza-light p-7
+                   transition hover:shadow-lg">
+
+            <div
+              class="flex h-14 w-14 items-center
+                     justify-center rounded-xl
+                     bg-escenzza-ice text-2xl">
+              🛠️
+            </div>
+
+            <h3
+              class="mt-6 font-heading text-lg
+                     font-bold text-escenzza-black">
+              Instalación
+            </h3>
+
+            <p
+              class="mt-4 text-sm leading-7
+                     text-escenzza-gray">
+              Montaje y colocación del mobiliario
+              en el lugar correspondiente,
+              según las necesidades del proyecto.
+            </p>
+
+          </article>
+
+          <!-- GARANTÍA -->
+          <article
+            class="rounded-2xl border border-gray-100
+                   bg-escenzza-light p-7
+                   transition hover:shadow-lg">
+
+            <div
+              class="flex h-14 w-14 items-center
+                     justify-center rounded-xl
+                     bg-escenzza-ice text-2xl">
+              🛡️
+            </div>
+
+            <h3
+              class="mt-6 font-heading text-lg
+                     font-bold text-escenzza-black">
+              Garantía
+            </h3>
+
+            <p
+              class="mt-4 text-sm leading-7
+                     text-escenzza-gray">
+              Información y respaldo
+              de los trabajos conforme
+              a las condiciones de garantía
+              de cada proyecto.
+            </p>
+
+          </article>
+
+        </div>
 
       </div>
 
-      <!-- FRASE QUE REPRESENTA A ESCENZZA -->
-      <div
-        class="mt-12 rounded-2xl
-               bg-escenzza-dark px-8 py-12
-               text-center text-white">
+    </div>
 
-        <span
-          class="text-xs font-bold uppercase
-                 tracking-[0.25em] text-white/80">
-          NUESTRA FILOSOFÍA
-        </span>
+    <!-- EXPERIENCIA EN MÉXICO -->
+    <div
+      class="bg-escenzza-black
+             px-6 py-20 text-white lg:px-8">
 
-        <h3
-          class="mt-5 font-heading text-3xl
-                 font-bold leading-tight
-                 sm:text-4xl">
-          Servir, siempre servir.
-        </h3>
+      <div class="mx-auto max-w-7xl">
+
+        <div class="text-center">
+
+          <span
+            class="text-xs font-bold uppercase
+                   tracking-[0.25em] text-[#76D8EA]">
+            NUESTRA EXPERIENCIA
+          </span>
+
+          <h2
+            class="mt-5 font-heading text-3xl
+                   font-bold sm:text-4xl">
+            Nuestro trabajo ha llegado a más lugares
+          </h2>
+
+          <p
+            class="mx-auto mt-6 max-w-3xl
+                   leading-8 text-gray-300">
+
+            Hemos realizado envíos de mobiliario
+            a diferentes estados de México
+            e instalaciones en diversas localidades
+            de Jalisco.
+
+          </p>
+
+        </div>
+
+        <div class="mt-12 grid gap-8 md:grid-cols-2">
+
+          <!-- ENVÍOS -->
+          <div
+            class="rounded-2xl border border-white/15
+                   bg-white/5 p-8 sm:p-10">
+
+            <div class="text-3xl">
+              🚚
+            </div>
+
+            <h3
+              class="mt-5 font-heading
+                     text-2xl font-bold">
+              Envíos realizados
+            </h3>
+
+            <p
+              class="mt-4 text-sm leading-7
+                     text-gray-300">
+              Proyectos de mobiliario enviados a:
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+
+              @for (lugar of [
+                'Ciudad de México',
+                'Tamaulipas',
+                'Durango',
+                'Querétaro'
+              ]; track lugar) {
+
+                <span
+                  class="rounded-full border
+                         border-white/20
+                         bg-white/10 px-4 py-2
+                         text-sm font-medium">
+
+                  {{ lugar }}
+
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+          <!-- INSTALACIONES -->
+          <div
+            class="rounded-2xl border border-white/15
+                   bg-white/5 p-8 sm:p-10">
+
+            <div class="text-3xl">
+              🛠️
+            </div>
+
+            <h3
+              class="mt-5 font-heading
+                     text-2xl font-bold">
+              Instalaciones realizadas
+            </h3>
+
+            <p
+              class="mt-4 text-sm leading-7
+                     text-gray-300">
+              Experiencia en localidades de Jalisco:
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+
+              @for (lugar of [
+                'Tequila',
+                'Tepatitlán',
+                'Tapalpa',
+                'Mazamitla',
+                'Puerto Vallarta'
+              ]; track lugar) {
+
+                <span
+                  class="rounded-full border
+                         border-white/20
+                         bg-white/10 px-4 py-2
+                         text-sm font-medium">
+
+                  {{ lugar }}
+
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+        </div>
 
         <p
-          class="mx-auto mt-5 max-w-2xl
-                 leading-8 text-white/90">
-          Más que entregar muebles, buscamos
-          construir relaciones de confianza
-          mediante la calidad de nuestro trabajo
-          y una atención con calidez humana.
+          class="mt-8 text-center text-sm
+                 leading-7 text-gray-400">
+          La disponibilidad de envíos e instalaciones
+          para nuevos proyectos se consulta directamente
+          con Escenzza Muebles.
         </p>
 
       </div>
 
     </div>
 
-  </div>
+    <!-- LLAMADO A LA ACCIÓN -->
+    <div class="bg-escenzza-light px-6 py-20 lg:px-8">
 
-</div>
-
-  <!-- LO QUE NOS DISTINGUE -->
-  <div class="bg-white px-6 py-20 lg:px-8">
-
-    <div class="mx-auto max-w-7xl">
-
-      <div class="mx-auto max-w-3xl text-center">
+      <div class="mx-auto max-w-4xl text-center">
 
         <span
           class="text-xs font-bold uppercase
                  tracking-[0.25em] text-escenzza-dark">
-          NUESTRO COMPROMISO
-        </span>
-
-        <h2
-          class="mt-4 font-heading text-3xl
-                 font-bold text-escenzza-black
-                 sm:text-4xl">
-          Más que fabricar muebles
-        </h2>
-
-        <p
-          class="mt-5 leading-8 text-escenzza-gray">
-          Buscamos que cada cliente pueda visualizar
-          su proyecto y contar con información
-          clara durante las distintas etapas
-          de su realización.
-        </p>
-
-      </div>
-
-      <div
-        class="mt-14 grid gap-6
-               sm:grid-cols-2 lg:grid-cols-4">
-
-        <!-- RENDER -->
-        <article
-          class="rounded-2xl border border-gray-100
-                 bg-escenzza-light p-7
-                 transition hover:shadow-lg">
-
-          <div
-            class="flex h-14 w-14 items-center
-                   justify-center rounded-xl
-                   bg-escenzza-ice text-2xl">
-            🖥️
-          </div>
-
-          <h3
-            class="mt-6 font-heading text-lg
-                   font-bold text-escenzza-black">
-            Render del proyecto
-          </h3>
-
-          <p
-            class="mt-4 text-sm leading-7
-                   text-escenzza-gray">
-            Visualización para que el cliente
-            tenga una idea de cómo quedaría
-            su mueble dentro del espacio.
-          </p>
-
-        </article>
-
-        <!-- MEDIDAS -->
-        <article
-          class="rounded-2xl border border-gray-100
-                 bg-escenzza-light p-7
-                 transition hover:shadow-lg">
-
-          <div
-            class="flex h-14 w-14 items-center
-                   justify-center rounded-xl
-                   bg-escenzza-ice text-2xl">
-            📏
-          </div>
-
-          <h3
-            class="mt-6 font-heading text-lg
-                   font-bold text-escenzza-black">
-            Medidas reales
-          </h3>
-
-          <p
-            class="mt-4 text-sm leading-7
-                   text-escenzza-gray">
-            Toma de medidas en sitio
-            para adaptar el mobiliario
-            a las dimensiones del lugar.
-          </p>
-
-        </article>
-
-        <!-- INSTALACIÓN -->
-        <article
-          class="rounded-2xl border border-gray-100
-                 bg-escenzza-light p-7
-                 transition hover:shadow-lg">
-
-          <div
-            class="flex h-14 w-14 items-center
-                   justify-center rounded-xl
-                   bg-escenzza-ice text-2xl">
-            🛠️
-          </div>
-
-          <h3
-            class="mt-6 font-heading text-lg
-                   font-bold text-escenzza-black">
-            Instalación
-          </h3>
-
-          <p
-            class="mt-4 text-sm leading-7
-                   text-escenzza-gray">
-            Montaje y colocación del mobiliario
-            en el lugar correspondiente,
-            según las necesidades del proyecto.
-          </p>
-
-        </article>
-
-        <!-- GARANTÍA -->
-        <article
-          class="rounded-2xl border border-gray-100
-                 bg-escenzza-light p-7
-                 transition hover:shadow-lg">
-
-          <div
-            class="flex h-14 w-14 items-center
-                   justify-center rounded-xl
-                   bg-escenzza-ice text-2xl">
-            🛡️
-          </div>
-
-          <h3
-            class="mt-6 font-heading text-lg
-                   font-bold text-escenzza-black">
-            Garantía
-          </h3>
-
-          <p
-            class="mt-4 text-sm leading-7
-                   text-escenzza-gray">
-            Información y respaldo
-            de los trabajos conforme
-            a las condiciones de garantía
-            de cada proyecto.
-          </p>
-
-        </article>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- EXPERIENCIA EN MÉXICO -->
-  <div
-    class="bg-escenzza-black
-           px-6 py-20 text-white lg:px-8">
-
-    <div class="mx-auto max-w-7xl">
-
-      <div class="text-center">
-
-        <span
-          class="text-xs font-bold uppercase
-                 tracking-[0.25em] text-[#76D8EA]">
-          NUESTRA EXPERIENCIA
+          TU IDEA, NUESTRO PRÓXIMO PROYECTO
         </span>
 
         <h2
           class="mt-5 font-heading text-3xl
-                 font-bold sm:text-4xl">
-          Nuestro trabajo ha llegado a más lugares
+                 font-bold text-escenzza-black
+                 sm:text-4xl">
+          Hagamos realidad el mueble que necesitas
         </h2>
 
         <p
-          class="mx-auto mt-6 max-w-3xl
-                 leading-8 text-gray-300">
+          class="mx-auto mt-6 max-w-2xl
+                 leading-8 text-escenzza-gray">
 
-          Hemos realizado envíos de mobiliario
-          a diferentes estados de México
-          e instalaciones en diversas localidades
-          de Jalisco.
+          Ya sea un mueble de nuestro catálogo
+          o un diseño completamente personalizado,
+          cuéntanos qué necesitas para
+          tu hogar, oficina o negocio.
 
         </p>
 
-      </div>
-
-      <div class="mt-12 grid gap-8 md:grid-cols-2">
-
-        <!-- ENVÍOS -->
         <div
-          class="rounded-2xl border border-white/15
-                 bg-white/5 p-8 sm:p-10">
+          class="mt-9 flex flex-wrap
+                 justify-center gap-4">
 
-          <div class="text-3xl">
-            🚚
-          </div>
+          <a
+            routerLink="/cotizaciones"
+            class="inline-flex items-center
+                   justify-center rounded-lg
+                   bg-escenzza-dark px-8 py-4
+                   text-sm font-semibold text-white
+                   transition hover:bg-escenzza-black">
 
-          <h3
-            class="mt-5 font-heading
-                   text-2xl font-bold">
-            Envíos realizados
-          </h3>
+            Solicitar cotización →
 
-          <p
-            class="mt-4 text-sm leading-7
-                   text-gray-300">
-            Proyectos de mobiliario enviados a:
-          </p>
+          </a>
 
-          <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="https://wa.me/523316229602?text=Hola%2C%20quiero%20solicitar%20informacion%20sobre%20un%20proyecto%20de%20mobiliario%20con%20Escenzza%20Muebles."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center
+                   justify-center rounded-lg
+                   border-2 border-escenzza-dark
+                   px-8 py-4 text-sm font-semibold
+                   text-escenzza-dark transition
+                   hover:bg-white">
 
-            @for (lugar of [
-              'Ciudad de México',
-              'Tamaulipas',
-              'Durango',
-              'Querétaro'
-            ]; track lugar) {
+            Hablar por WhatsApp ↗
 
-              <span
-                class="rounded-full border
-                       border-white/20
-                       bg-white/10 px-4 py-2
-                       text-sm font-medium">
-
-                {{ lugar }}
-
-              </span>
-
-            }
-
-          </div>
-
-        </div>
-
-        <!-- INSTALACIONES -->
-        <div
-          class="rounded-2xl border border-white/15
-                 bg-white/5 p-8 sm:p-10">
-
-          <div class="text-3xl">
-            🛠️
-          </div>
-
-          <h3
-            class="mt-5 font-heading
-                   text-2xl font-bold">
-            Instalaciones realizadas
-          </h3>
-
-          <p
-            class="mt-4 text-sm leading-7
-                   text-gray-300">
-            Experiencia en localidades de Jalisco:
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-3">
-
-            @for (lugar of [
-              'Tequila',
-              'Tepatitlán',
-              'Tapalpa',
-              'Mazamitla',
-              'Puerto Vallarta'
-            ]; track lugar) {
-
-              <span
-                class="rounded-full border
-                       border-white/20
-                       bg-white/10 px-4 py-2
-                       text-sm font-medium">
-
-                {{ lugar }}
-
-              </span>
-
-            }
-
-          </div>
+          </a>
 
         </div>
 
       </div>
 
-      <p
-        class="mt-8 text-center text-sm
-               leading-7 text-gray-400">
-        La disponibilidad de envíos e instalaciones
-        para nuevos proyectos se consulta directamente
-        con Escenzza Muebles.
-      </p>
-
     </div>
 
-  </div>
-
-  <!-- LLAMADO A LA ACCIÓN -->
-  <div class="bg-escenzza-light px-6 py-20 lg:px-8">
-
-    <div class="mx-auto max-w-4xl text-center">
-
-      <span
-        class="text-xs font-bold uppercase
-               tracking-[0.25em] text-escenzza-dark">
-        TU IDEA, NUESTRO PRÓXIMO PROYECTO
-      </span>
-
-      <h2
-        class="mt-5 font-heading text-3xl
-               font-bold text-escenzza-black
-               sm:text-4xl">
-        Hagamos realidad el mueble que necesitas
-      </h2>
-
-      <p
-        class="mx-auto mt-6 max-w-2xl
-               leading-8 text-escenzza-gray">
-
-        Ya sea un mueble de nuestro catálogo
-        o un diseño completamente personalizado,
-        cuéntanos qué necesitas para
-        tu hogar, oficina o negocio.
-
-      </p>
-
-      <div
-        class="mt-9 flex flex-wrap
-               justify-center gap-4">
-
-        <a
-          href="/cotizaciones"
-          class="inline-flex items-center
-                 justify-center rounded-lg
-                 bg-escenzza-dark px-8 py-4
-                 text-sm font-semibold text-white
-                 transition hover:bg-escenzza-black">
-
-          Solicitar cotización →
-
-        </a>
-
-        <a
-          href="https://wa.me/523316229602?text=Hola%2C%20quiero%20solicitar%20informacion%20sobre%20un%20proyecto%20de%20mobiliario%20con%20Escenzza%20Muebles."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center
-                 justify-center rounded-lg
-                 border-2 border-escenzza-dark
-                 px-8 py-4 text-sm font-semibold
-                 text-escenzza-dark transition
-                 hover:bg-white">
-
-          Hablar por WhatsApp ↗
-
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
+  </section>
 
 
   <!-- ================================== -->
@@ -1955,12 +2036,6 @@
 
   </section>
 
-  
-<!-- ================================= -->
-<!-- REALIDAD AUMENTADA -->
-<!-- ================================= -->
-
-
 
   <!-- ================================== -->
   <!-- COTIZACIÓN -->
@@ -2005,20 +2080,18 @@
       <div class="mt-10 flex flex-wrap
                   justify-center gap-4">
 
-        
-<a
-  href="https://wa.me/523316229602?text=Hola%2C%20buen%20d%C3%ADa.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20los%20muebles%20de%20Escenzza."
-  target="_blank"
-  rel="noopener noreferrer"
-  class="rounded-lg bg-escenzza-dark
-         px-9 py-4 text-sm font-semibold
-         text-white transition
-         hover:bg-escenzza">
+        <a
+          href="https://wa.me/523316229602?text=Hola%2C%20buen%20d%C3%ADa.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20los%20muebles%20de%20Escenzza."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-lg bg-escenzza-dark
+                 px-9 py-4 text-sm font-semibold
+                 text-white transition
+                 hover:bg-escenzza">
 
-  Solicitar información por WhatsApp ↗
+          Solicitar información por WhatsApp ↗
 
-</a>
-
+        </a>
 
         <a href="#productos"
            class="rounded-lg

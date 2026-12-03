@@ -1,11 +1,20 @@
-
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import * as QRCode from 'qrcode';
 
 // ==========================================
 // INTERFACES
 // ==========================================
+
+interface SlidePortada {
+  tipo: 'imagen' | 'video';
+  src: string;
+  subtitulo: string;
+  tituloLinea1: string;
+  tituloDestacado: string;
+  tituloLinea2: string;
+  descripcion: string;
+}
 
 interface Categoria {
   id: string;
@@ -46,24 +55,85 @@ interface Servicio {
   templateUrl: './inicio.html',
   styleUrl: './inicio.css'
 })
-export class Inicio implements OnInit {
+export class Inicio implements OnInit, OnDestroy {
+
+  // ==========================================
+  // CARRUSEL PORTADA (IMAGEN + VIDEO)
+  // ==========================================
+
+  slideActual = 0;
+  private intervaloCarrusel: ReturnType<typeof setInterval> | null = null;
+
+  slidesPortada: SlidePortada[] = [
+    {
+      tipo: 'imagen',
+      src: '/imagenes/proyectos/recepcion-marmol-madera.jpeg',
+      subtitulo: 'Escenzza Muebles',
+      tituloLinea1: 'Un mismo',
+      tituloDestacado: 'aliado',
+      tituloLinea2: 'para todos tus espacios.',
+      descripcion:
+        'Fabricamos, distribuimos e instalamos mobiliario ' +
+        'para hogares y oficinas. Diseños funcionales, ' +
+        'modernos y personalizados.'
+    },
+    {
+      tipo: 'video',
+      src: '/video/escenzza-presentacion.mp4',
+      subtitulo: 'Fabricación a medida',
+      tituloLinea1: 'Diseño y',
+      tituloDestacado: 'calidad',
+      tituloLinea2: 'en cada detalle.',
+      descripcion:
+        'Conoce nuestros procesos de fabricación, materiales ' +
+        'e instalaciones realizadas para hogares y empresas.'
+    }
+  ];
+
+  iniciarCarrusel(): void {
+    this.detenerCarrusel();
+    this.intervaloCarrusel = setInterval(() => {
+      this.siguienteSlide();
+    }, 8000);
+  }
+
+  detenerCarrusel(): void {
+    if (this.intervaloCarrusel) {
+      clearInterval(this.intervaloCarrusel);
+      this.intervaloCarrusel = null;
+    }
+  }
+
+  siguienteSlide(): void {
+    this.slideActual = (this.slideActual + 1) % this.slidesPortada.length;
+  }
+
+  anteriorSlide(): void {
+    this.slideActual =
+      (this.slideActual - 1 + this.slidesPortada.length) %
+      this.slidesPortada.length;
+  }
+
+  irASlide(indice: number): void {
+    this.slideActual = indice;
+    this.iniciarCarrusel();
+  }
 
   // ==========================================
   // REALIDAD AUMENTADA
   // ==========================================
 
   aplicacionArDisponible = false;
-
-  // ENLACE OFICIAL DE GOOGLE PLAY
-  // SE AGREGARÁ CUANDO LA APP ESTÉ PUBLICADA
   urlPlayStoreAr = '';
-
-  // IMAGEN QR GENERADA
   qrPlayStoreAr: string | null = null;
 
-  // GENERAR QR AL INICIAR LA PÁGINA
   ngOnInit(): void {
     void this.generarQrPlayStore();
+    this.iniciarCarrusel();
+  }
+
+  ngOnDestroy(): void {
+    this.detenerCarrusel();
   }
 
   // ==========================================
@@ -83,7 +153,6 @@ export class Inicio implements OnInit {
 
       const url = new URL(enlace);
 
-      // VALIDAR QUE SEA UN ENLACE DE GOOGLE PLAY
       if (
         url.protocol !== 'https:' ||
         url.hostname !== 'play.google.com' ||
@@ -94,7 +163,6 @@ export class Inicio implements OnInit {
         return;
       }
 
-      // CREAR CÓDIGO QR
       this.qrPlayStoreAr = await QRCode.toDataURL(
         enlace,
         {
@@ -125,23 +193,6 @@ export class Inicio implements OnInit {
   // ==========================================
 
   juegoVrDisponible = false;
-
-  // CUANDO TENGAS EL JUEGO WEBGL:
-  // public/vr/
-
-  // ==========================================
-  // PRESENTACIÓN PRINCIPAL
-  // ==========================================
-
-  portada = {
-    titulo: 'Muebles que transforman tus espacios',
-    descripcion:
-      'Fabricamos, distribuimos e instalamos mobiliario ' +
-      'para hogares y oficinas. Diseños funcionales, ' +
-      'modernos y personalizados.',
-    imagen:
-      '/imagenes/proyectos/recepcion-marmol-madera.jpeg'
-  };
 
   // ==========================================
   // CATEGORÍAS
